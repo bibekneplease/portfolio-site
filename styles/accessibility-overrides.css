@@ -58,3 +58,21 @@
     scroll-behavior: auto;
   }
 }
+
+
+/* Light-theme text contrast: use the deeper teal already present in the brand
+   palette for small text on pale surfaces, and darken the tertiary text token. */
+body.light {
+  --text-dim: #52676a;
+  --teal: #075e55;
+  --teal-bright: #075e55;
+}
+
+body.light header nav a:hover,
+body.light .parallax-active-link {
+  color: #075e55 !important;
+}
+
+body.light :focus-visible {
+  outline-color: #075e55;
+}
