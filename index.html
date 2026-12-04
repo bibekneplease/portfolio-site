@@ -27,8 +27,13 @@
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='4' fill='%230f766e'/><text y='.9em' font-size='52' font-family='monospace' font-weight='bold' fill='white' x='50%' text-anchor='middle' dy='28'>BC</text></svg>">
 
+    <!-- Establish font connections early to reduce connection setup during render. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Preload the large hero background so its CSS image request is discovered earlier. -->
+    <link rel="preload" as="image" href="assets/images/conny-schneider-xuTJZ7uD7PI-unsplash.jpg" fetchpriority="high">
 
     <!-- Original stylesheet -->
     <link rel="stylesheet" href="styles/custom.css">
@@ -538,7 +543,7 @@
 <header>
     <div class="nav-inner">
         <a href="#hero" class="logo-wrap">
-            <img src="assets/images/profile-pic.png" alt="Bibek Chaudhary" class="logo-avatar">
+            <img src="assets/images/profile-pic.png" alt="Bibek Chaudhary" class="logo-avatar" width="1024" height="1024" loading="eager" decoding="async" fetchpriority="high">
             <span class="logo-text">bc<span>@sydney ~</span></span>
         </a>
         <nav aria-label="Primary navigation">
@@ -589,7 +594,7 @@
     <div class="hero-content container">
         <div class="hero-tag">available for opportunities</div>
         <div class="hero-name-row">
-            <img src="assets/images/profile-pic.png" alt="Bibek Chaudhary" class="hero-profile-pic">
+            <img src="assets/images/profile-pic.png" alt="Bibek Chaudhary" class="hero-profile-pic" width="1024" height="1024" loading="eager" decoding="async" fetchpriority="high">
             <h1 data-text="Bibek Chaudhary">Bibek<br><em>Chaudhary</em></h1>
         </div>
         <div class="hero-role">// IT Infrastructure &amp; Endpoint Support Engineer</div>
@@ -624,50 +629,50 @@
                 <p style="font-family:var(--mono);font-size:10.5px;color:var(--text-muted);letter-spacing:0.1em;margin:2rem 0 0.75rem;text-transform:uppercase;">// enterprises supported</p>
                 <div class="client-logo-ticker reveal" role="region" aria-label="Selected organisations and enterprise environments supported">
                     <div class="client-logo-track">
-                        <div class="client-logo-item"><img src="https://woolworthsgroup.scene7.com/is/image/woolworthsgroupltd/Woolworths_Stacked_Tag_RGB_Positive_HR?dpr=off&fmt=webp" alt="Woolworths" loading="lazy" decoding="async"><span>Woolworths</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coles_logo.svg" alt="Coles" loading="lazy" decoding="async"><span>Coles</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Myer_Logo.svg" alt="Myer" loading="lazy" decoding="async"><span>Myer</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Westpac_logo.svg" alt="Westpac" loading="lazy" decoding="async"><span>Westpac</span></div>
-                        <div class="client-logo-item"><img src="https://uploads-ssl.webflow.com/609f4b6cc2ab791701b5b895/60b48c3a2e9f3f18b2e5f7ff_ampol_logo.png" alt="Ampol" loading="lazy" decoding="async"><span>Ampol</span></div>
-                        <div class="client-logo-item"><img src="https://cdn.pixabay.com/photo/2016/08/15/18/19/toyota-1596082_1280.png" alt="Toyota" loading="lazy" decoding="async"><span>Toyota</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hewlett_Packard_Enterprise_logo_2025_expanded.svg" alt="Hewlett Packard Enterprise" loading="lazy" decoding="async"><span>Hewlett Packard Enterprise</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fujitsu-Logo.svg" alt="Fujitsu" loading="lazy" decoding="async"><span>Fujitsu</span></div>
-                        <div class="client-logo-item"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-7.png" alt="Just Jeans" loading="lazy" decoding="async"><span>Just Jeans</span></div>
-                        <div class="client-logo-item"><img src="https://cdn.brandfetch.io/idoFp8g6AY/w/821/h/821/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1768886141302" alt="Smiggle" loading="lazy" decoding="async"><span>Smiggle</span></div>
-                        <div class="client-logo-item"><img src="https://www.canelandcentral.com.au/app/uploads/2022/03/Dotti-3.jpg" alt="Dotti" loading="lazy" decoding="async"><span>Dotti</span></div>
-                        <div class="client-logo-item"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-8.png" alt="Jay Jays" loading="lazy" decoding="async"><span>Jay Jays</span></div>
-                        <div class="client-logo-item"><img src="https://www.macquariecentre.com.au/getmedia/a85b31d3-4812-460f-af50-027b39f87e32/Peter-Alexander-Logo.png?ext=.png&height=568&width=568" alt="Peter Alexander" loading="lazy" decoding="async"><span>Peter Alexander</span></div>
-                        <div class="client-logo-item"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/images.ctfassets.net/zzgnkgna3r3g/zn8EVu3MysWwqI6CUIAqA/228c32ab7c520ac6fee27a90ab8baed4/portmans-logo" alt="Portmans" loading="lazy" decoding="async"><span>Portmans</span></div>
-                        <div class="client-logo-item"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/cam.scentregroup.io/m/2975411c643a73c9" alt="Jacqui E" loading="lazy" decoding="async"><span>Jacqui E</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lululemon_Athletica_logo.svg" alt="lululemon" loading="lazy" decoding="async"><span>lululemon</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/H%26M-Logo.svg" alt="H&amp;M" loading="lazy" decoding="async"><span>H&amp;M</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Robeco_logo.svg" alt="Robeco" loading="lazy" decoding="async"><span>Robeco</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Target_Logo_%282%29.svg" alt="Target Australia" loading="lazy" decoding="async"><span>Target Australia</span></div>
-                        <div class="client-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/BIG_W_logo.png" alt="BIG W" loading="lazy" decoding="async"><span>BIG W</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Australia_Post_logo.svg" alt="Australia Post" loading="lazy" decoding="async"><span>Australia Post</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/McDonald%27s_Golden_Arches.svg" alt="McDonald's" loading="lazy" decoding="async"><span>McDonald's</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://woolworthsgroup.scene7.com/is/image/woolworthsgroupltd/Woolworths_Stacked_Tag_RGB_Positive_HR?dpr=off&fmt=webp" alt="" loading="lazy" decoding="async"><span>Woolworths</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coles_logo.svg" alt="" loading="lazy" decoding="async"><span>Coles</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Myer_Logo.svg" alt="" loading="lazy" decoding="async"><span>Myer</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Westpac_logo.svg" alt="" loading="lazy" decoding="async"><span>Westpac</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://uploads-ssl.webflow.com/609f4b6cc2ab791701b5b895/60b48c3a2e9f3f18b2e5f7ff_ampol_logo.png" alt="" loading="lazy" decoding="async"><span>Ampol</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://cdn.pixabay.com/photo/2016/08/15/18/19/toyota-1596082_1280.png" alt="" loading="lazy" decoding="async"><span>Toyota</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hewlett_Packard_Enterprise_logo_2025_expanded.svg" alt="" loading="lazy" decoding="async"><span>Hewlett Packard Enterprise</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fujitsu-Logo.svg" alt="" loading="lazy" decoding="async"><span>Fujitsu</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-7.png" alt="" loading="lazy" decoding="async"><span>Just Jeans</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://cdn.brandfetch.io/idoFp8g6AY/w/821/h/821/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1768886141302" alt="" loading="lazy" decoding="async"><span>Smiggle</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://www.canelandcentral.com.au/app/uploads/2022/03/Dotti-3.jpg" alt="" loading="lazy" decoding="async"><span>Dotti</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-8.png" alt="" loading="lazy" decoding="async"><span>Jay Jays</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://www.macquariecentre.com.au/getmedia/a85b31d3-4812-460f-af50-027b39f87e32/Peter-Alexander-Logo.png?ext=.png&height=568&width=568" alt="" loading="lazy" decoding="async"><span>Peter Alexander</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/images.ctfassets.net/zzgnkgna3r3g/zn8EVu3MysWwqI6CUIAqA/228c32ab7c520ac6fee27a90ab8baed4/portmans-logo" alt="" loading="lazy" decoding="async"><span>Portmans</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/cam.scentregroup.io/m/2975411c643a73c9" alt="" loading="lazy" decoding="async"><span>Jacqui E</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lululemon_Athletica_logo.svg" alt="" loading="lazy" decoding="async"><span>lululemon</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/H%26M-Logo.svg" alt="" loading="lazy" decoding="async"><span>H&amp;M</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Robeco_logo.svg" alt="" loading="lazy" decoding="async"><span>Robeco</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Target_Logo_%282%29.svg" alt="" loading="lazy" decoding="async"><span>Target Australia</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/BIG_W_logo.png" alt="" loading="lazy" decoding="async"><span>BIG W</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Australia_Post_logo.svg" alt="" loading="lazy" decoding="async"><span>Australia Post</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/McDonald%27s_Golden_Arches.svg" alt="" loading="lazy" decoding="async"><span>McDonald's</span></div>
+                        <div class="client-logo-item"><img src="https://woolworthsgroup.scene7.com/is/image/woolworthsgroupltd/Woolworths_Stacked_Tag_RGB_Positive_HR?dpr=off&fmt=webp" alt="Woolworths" width="148" height="39" loading="lazy" decoding="async"><span>Woolworths</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coles_logo.svg" alt="Coles" width="148" height="39" loading="lazy" decoding="async"><span>Coles</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Myer_Logo.svg" alt="Myer" width="148" height="39" loading="lazy" decoding="async"><span>Myer</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Westpac_logo.svg" alt="Westpac" width="148" height="39" loading="lazy" decoding="async"><span>Westpac</span></div>
+                        <div class="client-logo-item"><img src="https://uploads-ssl.webflow.com/609f4b6cc2ab791701b5b895/60b48c3a2e9f3f18b2e5f7ff_ampol_logo.png" alt="Ampol" width="148" height="39" loading="lazy" decoding="async"><span>Ampol</span></div>
+                        <div class="client-logo-item"><img src="https://cdn.pixabay.com/photo/2016/08/15/18/19/toyota-1596082_1280.png" alt="Toyota" width="148" height="39" loading="lazy" decoding="async"><span>Toyota</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hewlett_Packard_Enterprise_logo_2025_expanded.svg" alt="Hewlett Packard Enterprise" width="148" height="39" loading="lazy" decoding="async"><span>Hewlett Packard Enterprise</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fujitsu-Logo.svg" alt="Fujitsu" width="148" height="39" loading="lazy" decoding="async"><span>Fujitsu</span></div>
+                        <div class="client-logo-item"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-7.png" alt="Just Jeans" width="148" height="39" loading="lazy" decoding="async"><span>Just Jeans</span></div>
+                        <div class="client-logo-item"><img src="https://cdn.brandfetch.io/idoFp8g6AY/w/821/h/821/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1768886141302" alt="Smiggle" width="148" height="39" loading="lazy" decoding="async"><span>Smiggle</span></div>
+                        <div class="client-logo-item"><img src="https://www.canelandcentral.com.au/app/uploads/2022/03/Dotti-3.jpg" alt="Dotti" width="148" height="39" loading="lazy" decoding="async"><span>Dotti</span></div>
+                        <div class="client-logo-item"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-8.png" alt="Jay Jays" width="148" height="39" loading="lazy" decoding="async"><span>Jay Jays</span></div>
+                        <div class="client-logo-item"><img src="https://www.macquariecentre.com.au/getmedia/a85b31d3-4812-460f-af50-027b39f87e32/Peter-Alexander-Logo.png?ext=.png&height=568&width=568" alt="Peter Alexander" width="148" height="39" loading="lazy" decoding="async"><span>Peter Alexander</span></div>
+                        <div class="client-logo-item"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/images.ctfassets.net/zzgnkgna3r3g/zn8EVu3MysWwqI6CUIAqA/228c32ab7c520ac6fee27a90ab8baed4/portmans-logo" alt="Portmans" width="148" height="39" loading="lazy" decoding="async"><span>Portmans</span></div>
+                        <div class="client-logo-item"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/cam.scentregroup.io/m/2975411c643a73c9" alt="Jacqui E" width="148" height="39" loading="lazy" decoding="async"><span>Jacqui E</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lululemon_Athletica_logo.svg" alt="lululemon" width="148" height="39" loading="lazy" decoding="async"><span>lululemon</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/H%26M-Logo.svg" alt="H&amp;M" width="148" height="39" loading="lazy" decoding="async"><span>H&amp;M</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Robeco_logo.svg" alt="Robeco" width="148" height="39" loading="lazy" decoding="async"><span>Robeco</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Target_Logo_%282%29.svg" alt="Target Australia" width="148" height="39" loading="lazy" decoding="async"><span>Target Australia</span></div>
+                        <div class="client-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/BIG_W_logo.png" alt="BIG W" width="148" height="39" loading="lazy" decoding="async"><span>BIG W</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Australia_Post_logo.svg" alt="Australia Post" width="148" height="39" loading="lazy" decoding="async"><span>Australia Post</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/McDonald%27s_Golden_Arches.svg" alt="McDonald's" width="148" height="39" loading="lazy" decoding="async"><span>McDonald's</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://woolworthsgroup.scene7.com/is/image/woolworthsgroupltd/Woolworths_Stacked_Tag_RGB_Positive_HR?dpr=off&fmt=webp" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Woolworths</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coles_logo.svg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Coles</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Myer_Logo.svg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Myer</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Westpac_logo.svg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Westpac</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://uploads-ssl.webflow.com/609f4b6cc2ab791701b5b895/60b48c3a2e9f3f18b2e5f7ff_ampol_logo.png" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Ampol</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://cdn.pixabay.com/photo/2016/08/15/18/19/toyota-1596082_1280.png" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Toyota</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hewlett_Packard_Enterprise_logo_2025_expanded.svg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Hewlett Packard Enterprise</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fujitsu-Logo.svg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Fujitsu</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-7.png" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Just Jeans</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://cdn.brandfetch.io/idoFp8g6AY/w/821/h/821/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1768886141302" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Smiggle</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://www.canelandcentral.com.au/app/uploads/2022/03/Dotti-3.jpg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Dotti</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-8.png" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Jay Jays</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://www.macquariecentre.com.au/getmedia/a85b31d3-4812-460f-af50-027b39f87e32/Peter-Alexander-Logo.png?ext=.png&height=568&width=568" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Peter Alexander</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/images.ctfassets.net/zzgnkgna3r3g/zn8EVu3MysWwqI6CUIAqA/228c32ab7c520ac6fee27a90ab8baed4/portmans-logo" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Portmans</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/cam.scentregroup.io/m/2975411c643a73c9" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Jacqui E</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lululemon_Athletica_logo.svg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>lululemon</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/H%26M-Logo.svg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>H&amp;M</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Robeco_logo.svg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Robeco</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Target_Logo_%282%29.svg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Target Australia</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/BIG_W_logo.png" alt="" width="148" height="39" loading="lazy" decoding="async"><span>BIG W</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Australia_Post_logo.svg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>Australia Post</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/McDonald%27s_Golden_Arches.svg" alt="" width="148" height="39" loading="lazy" decoding="async"><span>McDonald's</span></div>
                     </div>
                 </div>
                 <p class="client-logo-note">Selected client and enterprise environments supported. Brand marks belong to their respective owners; no endorsement is implied.</p>
@@ -743,7 +748,7 @@
                     <li class="achievement"><strong>Key contribution:</strong> Supported HPE site consolidation, data-centre relocation and infrastructure migration activities, working with engineering teams and vendors to help maintain service continuity with minimal disruption.</li>
                 </ul>
                 <div class="photo-strip">
-                    <img loading="lazy" decoding="async" src="assets/images/hpe-office.jpg" alt="HPE Sydney client-site environment where onsite support was provided">
+                    <img loading="lazy" decoding="async" src="assets/images/hpe-office.jpg" alt="HPE Sydney client-site environment where onsite support was provided" width="3800" height="2268">
                     <div class="photo-strip-overlay"></div>
                     <div class="photo-strip-label"><span>// client_deployment</span> · HPE · Sydney, NSW</div>
                 </div>
@@ -832,7 +837,7 @@
         <h2 class="reveal delay-100">In the Field</h2>
         <div class="featured-grid">
             <div class="featured-card reveal delay-100">
-                <img loading="lazy" decoding="async" src="assets/images/profile-pic.png" alt="Bibek Chaudhary">
+                <img loading="lazy" decoding="async" src="assets/images/profile-pic.png" alt="Bibek Chaudhary" width="1024" height="1024">
                 <div class="featured-card-overlay"></div>
                 <div class="featured-card-body">
                     <div class="featured-card-tag">// profile</div>
@@ -840,7 +845,7 @@
                 </div>
             </div>
             <div class="featured-card reveal delay-200">
-                <img loading="lazy" decoding="async" src="assets/images/2022_10_13_16_48_IMG_3972.JPG" alt="Server room work" style="object-position: center 20%;">
+                <img loading="lazy" decoding="async" src="assets/images/2022_10_13_16_48_IMG_3972.JPG" alt="Server room work" width="3088" height="2316" style="object-position: center 20%;">
                 <div class="featured-card-overlay"></div>
                 <div class="featured-card-body">
                     <div class="featured-card-tag">// data_centre</div>
@@ -848,7 +853,7 @@
                 </div>
             </div>
             <div class="featured-card reveal delay-300">
-                <img loading="lazy" decoding="async" src="assets/images/2022_10_28_17_31_IMG_3989.JPG" alt="HPE Aruba presentation">
+                <img loading="lazy" decoding="async" src="assets/images/2022_10_28_17_31_IMG_3989.JPG" alt="HPE Aruba presentation" width="4032" height="3024">
                 <div class="featured-card-overlay"></div>
                 <div class="featured-card-body">
                     <div class="featured-card-tag">// presenting</div>
