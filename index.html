@@ -552,7 +552,7 @@
             </ul>
         </nav>
         <div class="nav-right">
-            <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 dark</button>
+            <button class="theme-toggle" type="button" id="theme-btn">🌙 dark</button>
             <button id="mobile-toggle"
         type="button"
         aria-label="Open navigation menu"
@@ -563,15 +563,15 @@
         </div>
     </div>
     <div id="mobile-menu" aria-label="Mobile navigation" role="navigation">
-        <a href="#about" onclick="document.getElementById('mobile-menu').classList.remove('open')">About</a>
-        <a href="#experience" onclick="document.getElementById('mobile-menu').classList.remove('open')">Experience</a>
-        <a href="#skills" onclick="document.getElementById('mobile-menu').classList.remove('open')">Skills</a>
-        <a href="#certifications" onclick="document.getElementById('mobile-menu').classList.remove('open')">Credentials</a>
-        <a href="#featured" onclick="document.getElementById('mobile-menu').classList.remove('open')">Work</a>
-        <a href="#projects" onclick="document.getElementById('mobile-menu').classList.remove('open')">Projects</a>
-        <a href="#notes" onclick="document.getElementById('mobile-menu').classList.remove('open')">Field Notes</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Credentials</a>
+        <a href="#featured">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#notes">Field Notes</a>
         <a href="field-notes/knowledge-base.html">Infrastructure Knowledge Base ↗</a>
-        <a href="#contact" onclick="document.getElementById('mobile-menu').classList.remove('open')">Contact</a>
+        <a href="#contact">Contact</a>
     </div>
 </header>
 
@@ -581,7 +581,7 @@
 <main id="main-content" tabindex="-1">
 <section id="hero">
     <div class="hero-bg"></div>
-    <canvas id="hero-canvas"></canvas>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-bg-overlay"></div>
     <div class="hero-glow"></div>
     <div class="hero-content container">
@@ -596,7 +596,7 @@
         <div class="hero-btns">
             <a href="#contact" class="btn-primary">hire_me()</a>
             <a href="https://www.linkedin.com/in/bibekchaudhary/" target="_blank" rel="noopener noreferrer" class="btn-ghost">linkedin →</a>
-            <a href="assets/Bibek_Chaudhary_Resume.pdf" download class="btn-cv">⬇ download cv</a>
+            <a href="mailto:chaudharybibek@gmail.com?subject=CV%20request" class="btn-cv">✉ request cv</a>
         </div>
         <div class="hero-stats">
             <div class="stat"><div class="stat-val">4+</div><div class="stat-lbl">Yrs Exp</div></div>
@@ -1018,7 +1018,7 @@
                 <a href="mailto:chaudharybibek@gmail.com" class="contact-link"><span class="contact-link-icon">@</span>chaudharybibek@gmail.com</a>
                 <a href="https://www.linkedin.com/in/bibekchaudhary/" target="_blank" rel="noopener noreferrer" class="contact-link"><span class="contact-link-icon">in</span>linkedin.com/in/bibekchaudhary</a>
                 <a href="https://github.com/bibekneplease" target="_blank" rel="noopener noreferrer" class="contact-link"><span class="contact-link-icon">gh</span>github.com/bibekneplease</a>
-                <a href="assets/Bibek_Chaudhary_Resume.pdf" download class="contact-link"><span class="contact-link-icon">↓</span>download resume (pdf)</a>
+                <a href="mailto:chaudharybibek@gmail.com?subject=CV%20request" class="contact-link"><span class="contact-link-icon">✉</span>request resume (PDF)</a>
             </div>
             <form action="https://formspree.io/f/xreryawg" method="POST" class="reveal-right">
                 <input type="text" name="name" placeholder="name" aria-label="Your name" autocomplete="name" required>
@@ -1044,282 +1044,8 @@
 </main>
 </footer>
 
-<script>
-// Mobile menu: self-contained so it still works if scripts/main.js fails to load.
-// stopImmediatePropagation prevents main.js from toggling a second time.
-(function () {
-    var toggle = document.getElementById('mobile-toggle');
-    var menu = document.getElementById('mobile-menu');
-    if (!toggle || !menu) return;
-
-    function setOpen(open) {
-        menu.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    }
-
-    toggle.addEventListener('click', function (event) {
-        event.stopImmediatePropagation();
-        setOpen(!menu.classList.contains('open'));
-    });
-
-    menu.addEventListener('click', function (event) {
-        if (event.target.closest && event.target.closest('a')) setOpen(false);
-    });
-
-    document.addEventListener('click', function (event) {
-        if (menu.classList.contains('open') && !menu.contains(event.target) && !toggle.contains(event.target)) {
-            setOpen(false);
-        }
-    });
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') setOpen(false);
-    });
-})();
-</script>
-<script>
-// Navigation behaviour: hide on downward scroll, reveal on upward scroll.
-(function () {
-    const header = document.querySelector('header');
-    if (!header) return;
-    let lastY = window.scrollY;
-    let ticking = false;
-    const threshold = 8;
-    function updateNav() {
-        const currentY = window.scrollY;
-        const delta = currentY - lastY;
-        if (currentY <= 24) {
-            header.classList.remove('nav-hidden');
-        } else if (delta > threshold) {
-            header.classList.add('nav-hidden');
-        } else if (delta < -threshold) {
-            header.classList.remove('nav-hidden');
-        }
-        lastY = currentY;
-        ticking = false;
-    }
-    window.addEventListener('scroll', function () {
-        if (!ticking) {
-            window.requestAnimationFrame(updateNav);
-            ticking = true;
-        }
-    }, { passive: true });
-})();
-</script>
 <script src="scripts/main.js"></script>
 <script src="scripts/parallax-3d.js" defer></script>
-<script>
-    // Dynamic year
-    document.getElementById('year').textContent = new Date().getFullYear();
-
- 
-// ========================================
-// CORPORATE THEME MANAGEMENT
-// ========================================
-
-function applyTheme(theme) {
-    const isLight = theme === 'light';
-
-    document.body.classList.toggle('light', isLight);
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f4f6f8' : '#0a0a0d');
-
-    const btn = document.getElementById('theme-btn');
-
-    if (btn) {
-        btn.textContent = isLight ? '🌙 dark' : '☀️ light';
-
-        btn.setAttribute(
-            'aria-label',
-            isLight ? 'Switch to dark theme' : 'Switch to light theme'
-        );
-    }
-
-    try {
-        localStorage.setItem('theme', theme);
-    } catch (error) {
-        console.warn('Unable to save theme preference.');
-    }
-}
-
-function toggleTheme() {
-    const isCurrentlyLight = document.body.classList.contains('light');
-    applyTheme(isCurrentlyLight ? 'dark' : 'light');
-}
-
-// Restore saved theme; default to corporate light
-let savedTheme = 'light';
-
-try {
-    savedTheme = localStorage.getItem('theme') || 'light';
-} catch (error) {
-    savedTheme = 'light';
-}
-
-applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
-
-
-    // Scroll reveal
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => revealObserver.observe(el));
-
-    // Animated stat counters with quartic ease-out
-    function animateCounter(el, target, suffix='') {
-        const duration = 2000;
-        const startTime = performance.now();
-        const step = (now) => {
-            const progress = Math.min((now - startTime) / duration, 1);
-            const ease = 1 - Math.pow(1 - progress, 4);
-            el.textContent = Math.floor(ease * target).toLocaleString() + suffix;
-            if (progress < 1) requestAnimationFrame(step);
-            else el.textContent = target.toLocaleString() + suffix;
-        };
-        requestAnimationFrame(step);
-    }
-    const statsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const vals = entry.target.querySelectorAll('.stat-val');
-                if (vals[0]) animateCounter(vals[0], 4, '+');
-                if (vals[1]) animateCounter(vals[1], 2000, '+');
-                if (vals[2]) animateCounter(vals[2], 500, '+');
-                if (vals[3]) animateCounter(vals[3], 98, '%');
-                statsObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.2 });
-    const statsEl = document.querySelector('.hero-stats');
-    if (statsEl) statsObserver.observe(statsEl);
-</script>
-
-<script>
-// ── HERO CANVAS: Network nodes + IT icons ──────────────────────────────────
-(function() {
-    const canvas = document.getElementById('hero-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let W, H, nodes, animId;
-
-    const IT_SYMBOLS = ['{ }', '/>', '01', '[]', '#!', 'IP', 'OS', 'TCP', 'API', 'DNS', 'SSD', 'RAM', 'LAN', '404', 'SSH', 'VPN'];
-    const INDIGO = 'rgba(13,148,136,';
-    const BRIGHT = 'rgba(45,212,191,';
-
-    function resize() {
-        W = canvas.width = canvas.offsetWidth;
-        H = canvas.height = canvas.offsetHeight;
-        initNodes();
-    }
-
-    function initNodes() {
-        const count = Math.floor((W * H) / 14000);
-        nodes = Array.from({ length: count }, () => ({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: (Math.random() - 0.5) * 0.35,
-            r: Math.random() * 2 + 1,
-            label: Math.random() > 0.65 ? IT_SYMBOLS[Math.floor(Math.random() * IT_SYMBOLS.length)] : null,
-            pulse: Math.random() * Math.PI * 2,
-            pulseSpeed: 0.01 + Math.random() * 0.015,
-            alpha: 0.3 + Math.random() * 0.5,
-        }));
-    }
-
-    function draw() {
-        ctx.clearRect(0, 0, W, H);
-
-        // Draw connections
-        for (let i = 0; i < nodes.length; i++) {
-            for (let j = i + 1; j < nodes.length; j++) {
-                const dx = nodes[i].x - nodes[j].x;
-                const dy = nodes[i].y - nodes[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 160) {
-                    const alpha = (1 - dist / 160) * 0.18;
-                    ctx.beginPath();
-                    ctx.strokeStyle = INDIGO + alpha + ')';
-                    ctx.lineWidth = 0.8;
-                    ctx.moveTo(nodes[i].x, nodes[i].y);
-                    ctx.lineTo(nodes[j].x, nodes[j].y);
-                    ctx.stroke();
-                }
-            }
-        }
-
-        // Draw nodes
-        nodes.forEach(n => {
-            n.pulse += n.pulseSpeed;
-            const pulsed = n.r + Math.sin(n.pulse) * 0.6;
-            const alpha = n.alpha * (0.7 + Math.sin(n.pulse) * 0.3);
-
-            // Glow
-            const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, pulsed * 5);
-            grad.addColorStop(0, INDIGO + alpha * 0.6 + ')');
-            grad.addColorStop(1, INDIGO + '0)');
-            ctx.beginPath();
-            ctx.arc(n.x, n.y, pulsed * 5, 0, Math.PI * 2);
-            ctx.fillStyle = grad;
-            ctx.fill();
-
-            // Node dot
-            ctx.beginPath();
-            ctx.arc(n.x, n.y, pulsed, 0, Math.PI * 2);
-            ctx.fillStyle = BRIGHT + alpha + ')';
-            ctx.fill();
-
-            // IT label
-            if (n.label) {
-                ctx.font = '9px JetBrains Mono, monospace';
-                ctx.fillStyle = INDIGO + (alpha * 0.7) + ')';
-                ctx.fillText(n.label, n.x + pulsed + 3, n.y + 3);
-            }
-
-            // Move
-            n.x += n.vx;
-            n.y += n.vy;
-            if (n.x < 0 || n.x > W) n.vx *= -1;
-            if (n.y < 0 || n.y > H) n.vy *= -1;
-        });
-
-        animId = requestAnimationFrame(draw);
-    }
-
-    window.addEventListener('resize', () => {
-        cancelAnimationFrame(animId);
-        resize();
-        draw();
-    });
-
-    // Mouse interaction — nodes gravitate slightly toward cursor
-    let mouse = { x: W / 2, y: H / 2 };
-    document.getElementById('hero').addEventListener('mousemove', e => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-        nodes.forEach(n => {
-            const dx = mouse.x - n.x;
-            const dy = mouse.y - n.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 120) {
-                n.vx += dx * 0.0003;
-                n.vy += dy * 0.0003;
-                // Clamp speed
-                const speed = Math.sqrt(n.vx * n.vx + n.vy * n.vy);
-                if (speed > 1.5) { n.vx = (n.vx / speed) * 1.5; n.vy = (n.vy / speed) * 1.5; }
-            }
-        });
-    });
-
-    resize();
-    draw();
-})();
-</script>
-
 </body>
 </html>
 
