@@ -165,7 +165,7 @@
         if (statsContainer) {
             const stats = statsContainer.querySelectorAll(".stat-val");
             const startStats = () => {
-                if (stats[0]) animateCounter(stats[0], 4, "+");
+                if (stats[0]) animateCounter(stats[0], 5, "+");
                 if (stats[1]) animateCounter(stats[1], 2000, "+");
                 // Preserve the existing "L1 / L2" and "Multi-site" labels.
             };
@@ -181,11 +181,18 @@
             } else startStats();
         }
 
-        /* Client-logo fallback for unavailable remote images. */
-        document.querySelectorAll(".client-logo-item img").forEach(image => {
-            image.addEventListener("error", () => {
-                image.closest(".client-logo-item")?.classList.add("logo-fallback");
-            }, { once: true });
+        /* Centralised fallback for unavailable local and remote images. */
+        const hideUnavailableImage = image => {
+            if (!(image instanceof HTMLImageElement)) return;
+            image.hidden = true;
+            image.closest(".client-logo-item")?.classList.add("logo-fallback");
+        };
+        document.addEventListener("error", event => {
+            hideUnavailableImage(event.target);
+        }, true);
+        // Also catch resources that failed before this end-of-page script ran.
+        document.querySelectorAll("img").forEach(image => {
+            if (image.complete && image.naturalWidth === 0) hideUnavailableImage(image);
         });
 
         /* Dynamic footer year */
