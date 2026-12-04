@@ -54,6 +54,7 @@
             mobileMenu.classList.toggle("open", open);
             mobileToggle.setAttribute("aria-expanded", String(open));
             mobileToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+            if (open && header) header.classList.remove("nav-hidden");
         };
 
         if (mobileToggle && mobileMenu) {
@@ -74,7 +75,10 @@
                 ) setMobileMenuOpen(false);
             });
             document.addEventListener("keydown", event => {
-                if (event.key === "Escape") setMobileMenuOpen(false);
+                if (event.key === "Escape" && mobileMenu.classList.contains("open")) {
+                    setMobileMenuOpen(false);
+                    mobileToggle.focus();
+                }
             });
         }
 
