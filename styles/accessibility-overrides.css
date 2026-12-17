@@ -76,3 +76,21 @@ body.light .parallax-active-link {
 body.light :focus-visible {
   outline-color: #075e55;
 }
+
+
+/* Recruiter readability and skill-evidence tiers. */
+.skill-groups-tiered { grid-template-columns: 1fr !important; }
+.skill-groups-tiered .skill-group { padding: 1.35rem 1.5rem; }
+.skill-tier-note { color: var(--text-soft); font-size: 13px; line-height: 1.65; margin: -2px 0 12px; }
+body.light { --text-muted: #52525b; --text-soft: #374151; }
+body:not(.light) { --text-muted: #a1a1aa; --text-soft: #c4c4cc; }
+.hero-sub { max-width: 680px; }
+.hero-stats { max-width: 680px; }
+.stat { min-width: 120px; }
+@media (max-width: 600px) {
+  .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { border-bottom: 1px solid var(--border); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-last-child(-n+2) { border-bottom: 0; }
+  .job, .case-study, .skill-group, .cert { padding: 1.25rem; }
+}
