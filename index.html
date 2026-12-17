@@ -5,19 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f5fa">
-    <meta name="description" content="Bibek Chaudhary is an IT Infrastructure & Endpoint Support Engineer in Sydney, Australia, with 4+ years of enterprise experience across onsite support, networking, endpoint management and data-centre operations.">
+    <meta name="description" content="Bibek Chaudhary is an IT Infrastructure &amp; Endpoint Support Engineer in Sydney, Australia, with 5+ years of combined service-desk and onsite IT support experience across endpoint management, enterprise networking and data-centre operations.">
     <meta name="author" content="Bibek Chaudhary">
     <link rel="canonical" href="https://www.chaudharybibek.com.np/">
 
     <meta property="og:title" content="Bibek Chaudhary | IT Infrastructure & Endpoint Support Engineer">
-    <meta property="og:description" content="Enterprise IT support, endpoint management, network troubleshooting and data-centre operations in Sydney, Australia.">
+    <meta property="og:description" content="5+ years across enterprise service-desk and onsite IT support, endpoint operations, network troubleshooting and data-centre activities in Sydney, Australia.">
     <meta property="og:image" content="https://www.chaudharybibek.com.np/assets/images/profile-pic.png">
     <meta property="og:url" content="https://www.chaudharybibek.com.np">
     <meta property="og:type" content="website">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Bibek Chaudhary | IT Infrastructure & Endpoint Support Engineer">
-    <meta name="twitter:description" content="Enterprise IT support, endpoint management, network troubleshooting and data-centre operations in Sydney, Australia.">
+    <meta name="twitter:description" content="5+ years across enterprise service-desk and onsite IT support, endpoint operations, network troubleshooting and data-centre activities in Sydney, Australia.">
     <meta name="twitter:image" content="https://www.chaudharybibek.com.np/assets/images/profile-pic.png">
 
     <title>Bibek Chaudhary | IT Infrastructure &amp; Endpoint Support Engineer</title>
@@ -27,8 +27,13 @@
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='4' fill='%230f766e'/><text y='.9em' font-size='52' font-family='monospace' font-weight='bold' fill='white' x='50%' text-anchor='middle' dy='28'>BC</text></svg>">
 
+    <!-- Establish font connections early to reduce connection setup during render. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Preload the large hero background so its CSS image request is discovered earlier. -->
+    <link rel="preload" as="image" href="assets/images/conny-schneider-xuTJZ7uD7PI-unsplash.jpg" fetchpriority="high">
 
     <!-- Original stylesheet -->
     <link rel="stylesheet" href="styles/custom.css">
@@ -516,10 +521,12 @@
             .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1 !important; transform: none !important; }
             h1::before, h1::after { display: none !important; }
         }
+
 </style>
     <!-- Corporate theme -->
     <link rel="stylesheet" href="styles/corporate.css">
     <link rel="stylesheet" href="styles/parallax-3d.css">
+    <link rel="stylesheet" href="styles/accessibility-overrides.css">
     <!-- Microsoft Clarity -->
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
@@ -536,7 +543,7 @@
 <header>
     <div class="nav-inner">
         <a href="#hero" class="logo-wrap">
-            <img src="assets/images/profile-pic.png" alt="Bibek Chaudhary" class="logo-avatar" onerror="this.style.display='none'">
+            <img src="assets/images/profile-pic.png" alt="Bibek Chaudhary" class="logo-avatar" width="1024" height="1024" loading="eager" decoding="async" fetchpriority="high">
             <span class="logo-text">bc<span>@sydney ~</span></span>
         </a>
         <nav aria-label="Primary navigation">
@@ -552,7 +559,7 @@
             </ul>
         </nav>
         <div class="nav-right">
-            <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙 dark</button>
+            <button class="theme-toggle" type="button" id="theme-btn">🌙 dark</button>
             <button id="mobile-toggle"
         type="button"
         aria-label="Open navigation menu"
@@ -563,15 +570,15 @@
         </div>
     </div>
     <div id="mobile-menu" aria-label="Mobile navigation" role="navigation">
-        <a href="#about" onclick="document.getElementById('mobile-menu').classList.remove('open')">About</a>
-        <a href="#experience" onclick="document.getElementById('mobile-menu').classList.remove('open')">Experience</a>
-        <a href="#skills" onclick="document.getElementById('mobile-menu').classList.remove('open')">Skills</a>
-        <a href="#certifications" onclick="document.getElementById('mobile-menu').classList.remove('open')">Credentials</a>
-        <a href="#featured" onclick="document.getElementById('mobile-menu').classList.remove('open')">Work</a>
-        <a href="#projects" onclick="document.getElementById('mobile-menu').classList.remove('open')">Projects</a>
-        <a href="#notes" onclick="document.getElementById('mobile-menu').classList.remove('open')">Field Notes</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Credentials</a>
+        <a href="#featured">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#notes">Field Notes</a>
         <a href="field-notes/knowledge-base.html">Infrastructure Knowledge Base ↗</a>
-        <a href="#contact" onclick="document.getElementById('mobile-menu').classList.remove('open')">Contact</a>
+        <a href="#contact">Contact</a>
     </div>
 </header>
 
@@ -581,28 +588,28 @@
 <main id="main-content" tabindex="-1">
 <section id="hero">
     <div class="hero-bg"></div>
-    <canvas id="hero-canvas"></canvas>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-bg-overlay"></div>
     <div class="hero-glow"></div>
     <div class="hero-content container">
         <div class="hero-tag">available for opportunities</div>
         <div class="hero-name-row">
-            <img src="assets/images/profile-pic.png" alt="Bibek Chaudhary" class="hero-profile-pic" onerror="this.style.display='none'">
+            <img src="assets/images/profile-pic.png" alt="Bibek Chaudhary" class="hero-profile-pic" width="1024" height="1024" loading="eager" decoding="async" fetchpriority="high">
             <h1 data-text="Bibek Chaudhary">Bibek<br><em>Chaudhary</em></h1>
         </div>
         <div class="hero-role">// IT Infrastructure &amp; Endpoint Support Engineer</div>
         <div class="hero-sub2">Network Support &nbsp;·&nbsp; Data Centre Operations &nbsp;·&nbsp; Microsoft Intune &nbsp;·&nbsp; Microsoft 365</div>
-        <p class="hero-sub">4+ years of enterprise IT experience across onsite support, endpoint management, network troubleshooting and data-centre operations. Supporting multi-site environments, infrastructure refresh programs and business-critical services.</p>
+        <p class="hero-sub">Enterprise EUC support, Microsoft 365, endpoint management, network support and data-centre operations. More than five years of combined service-desk and onsite IT experience across Australian business environments.</p>
         <div class="hero-btns">
             <a href="#contact" class="btn-primary">hire_me()</a>
             <a href="https://www.linkedin.com/in/bibekchaudhary/" target="_blank" rel="noopener noreferrer" class="btn-ghost">linkedin →</a>
-            <a href="assets/Bibek_Chaudhary_Resume.pdf" download class="btn-cv">⬇ download cv</a>
+            <a href="mailto:chaudharybibek@gmail.com?subject=CV%20request" class="btn-cv">✉ request CV by email</a>
         </div>
         <div class="hero-stats">
-            <div class="stat"><div class="stat-val">4+</div><div class="stat-lbl">Yrs Exp</div></div>
-            <div class="stat"><div class="stat-val">2,000+</div><div class="stat-lbl">Mobile Devices</div></div>
-            <div class="stat"><div class="stat-val">L1 / L2</div><div class="stat-lbl">IT Support</div></div>
-            <div class="stat"><div class="stat-val">Multi-site</div><div class="stat-lbl">Enterprise Environments</div></div>
+            <div class="stat"><div class="stat-val">5+</div><div class="stat-lbl">Combined Years</div></div>
+            <div class="stat"><div class="stat-val">1,200+</div><div class="stat-lbl">Users Supported</div></div>
+            <div class="stat"><div class="stat-val">2,000+</div><div class="stat-lbl">Devices Supported</div></div>
+            <div class="stat"><div class="stat-val">20+</div><div class="stat-lbl">Weekly Deployments</div></div>
         </div>
     </div>
 </section>
@@ -615,57 +622,57 @@
         <div class="about-grid about-grid-text-only">
             <div class="reveal-left">
                 <div class="about-text">
-                    <p>I am an <strong>IT Infrastructure &amp; Endpoint Support Engineer</strong> with 4+ years of experience across enterprise service desk, onsite field support, endpoint management and infrastructure operations. My background includes supporting large user and device environments, administering Microsoft workplace technologies and troubleshooting enterprise connectivity.</p>
-                    <p>My experience includes Fujitsu Australia, an onsite deployment at <strong>Hewlett Packard Enterprise (HPE) through Black Box Technologies Australia</strong>, and earlier service-desk support at ZAMTAS. My technical work spans Active Directory, Group Policy, Microsoft 365, SCCM, ServiceNow, DNS/DHCP, VPN, RDP, VoIP, VMware and enterprise endpoint and data-centre support.</p>
-                    <p>I focus on structured troubleshooting, clear incident documentation, controlled change practices and dependable service delivery across multi-site environments.</p>
+                    <p>I am an <strong>IT Infrastructure &amp; Endpoint Support Engineer</strong> focused on enterprise end-user computing, endpoint operations and onsite infrastructure support. I bring more than five years of combined experience across service-desk and field-support roles, supporting users, devices and business-critical services.</p>
+                    <p>My Australian experience includes <strong>Fujitsu Australia</strong> and an onsite assignment at <strong>Hewlett Packard Enterprise (HPE), employed by Black Box Technologies Australia</strong>, alongside earlier service-desk work at Zamtas Technologies. My work has included endpoint refresh and deployment, Microsoft 365 and directory services support, incident management, network troubleshooting and participation in data-centre and site-migration activities.</p>
+                    <p>I work methodically: diagnose the issue, document evidence, resolve within access and change controls, and escalate specialist tasks with clear handover notes. I distinguish between tasks I perform directly and infrastructure changes delivered with engineering teams.</p>
                 </div>
                 <p style="font-family:var(--mono);font-size:10.5px;color:var(--text-muted);letter-spacing:0.1em;margin:2rem 0 0.75rem;text-transform:uppercase;">// enterprises supported</p>
                 <div class="client-logo-ticker reveal" role="region" aria-label="Selected organisations and enterprise environments supported">
                     <div class="client-logo-track">
-                        <div class="client-logo-item"><img src="https://woolworthsgroup.scene7.com/is/image/woolworthsgroupltd/Woolworths_Stacked_Tag_RGB_Positive_HR?dpr=off&fmt=webp" alt="Woolworths" loading="eager" decoding="async" onerror="this.hidden=true"><span>Woolworths</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coles_logo.svg" alt="Coles" loading="eager" decoding="async" onerror="this.hidden=true"><span>Coles</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Myer_Logo.svg" alt="Myer" loading="eager" decoding="async" onerror="this.hidden=true"><span>Myer</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Westpac_logo.svg" alt="Westpac" loading="eager" decoding="async" onerror="this.hidden=true"><span>Westpac</span></div>
-                        <div class="client-logo-item"><img src="https://uploads-ssl.webflow.com/609f4b6cc2ab791701b5b895/60b48c3a2e9f3f18b2e5f7ff_ampol_logo.png" alt="Ampol" loading="eager" decoding="async" onerror="this.hidden=true"><span>Ampol</span></div>
-                        <div class="client-logo-item"><img src="https://cdn.pixabay.com/photo/2016/08/15/18/19/toyota-1596082_1280.png" alt="Toyota" loading="eager" decoding="async" onerror="this.hidden=true"><span>Toyota</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hewlett_Packard_Enterprise_logo_2025_expanded.svg" alt="Hewlett Packard Enterprise" loading="eager" decoding="async" onerror="this.hidden=true"><span>Hewlett Packard Enterprise</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fujitsu-Logo.svg" alt="Fujitsu" loading="eager" decoding="async" onerror="this.hidden=true"><span>Fujitsu</span></div>
-                        <div class="client-logo-item"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-7.png" alt="Just Jeans" loading="eager" decoding="async" onerror="this.hidden=true"><span>Just Jeans</span></div>
-                        <div class="client-logo-item"><img src="https://cdn.brandfetch.io/idoFp8g6AY/w/821/h/821/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1768886141302" alt="Smiggle" loading="eager" decoding="async" onerror="this.hidden=true"><span>Smiggle</span></div>
-                        <div class="client-logo-item"><img src="https://www.canelandcentral.com.au/app/uploads/2022/03/Dotti-3.jpg" alt="Dotti" loading="eager" decoding="async" onerror="this.hidden=true"><span>Dotti</span></div>
-                        <div class="client-logo-item"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-8.png" alt="Jay Jays" loading="eager" decoding="async" onerror="this.hidden=true"><span>Jay Jays</span></div>
-                        <div class="client-logo-item"><img src="https://www.macquariecentre.com.au/getmedia/a85b31d3-4812-460f-af50-027b39f87e32/Peter-Alexander-Logo.png?ext=.png&height=568&width=568" alt="Peter Alexander" loading="eager" decoding="async" onerror="this.hidden=true"><span>Peter Alexander</span></div>
-                        <div class="client-logo-item"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/images.ctfassets.net/zzgnkgna3r3g/zn8EVu3MysWwqI6CUIAqA/228c32ab7c520ac6fee27a90ab8baed4/portmans-logo" alt="Portmans" loading="eager" decoding="async" onerror="this.hidden=true"><span>Portmans</span></div>
-                        <div class="client-logo-item"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/cam.scentregroup.io/m/2975411c643a73c9" alt="Jacqui E" loading="eager" decoding="async" onerror="this.hidden=true"><span>Jacqui E</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lululemon_Athletica_logo.svg" alt="lululemon" loading="eager" decoding="async" onerror="this.hidden=true"><span>lululemon</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/H%26M-Logo.svg" alt="H&amp;M" loading="eager" decoding="async" onerror="this.hidden=true"><span>H&amp;M</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Robeco_logo.svg" alt="Robeco" loading="eager" decoding="async" onerror="this.hidden=true"><span>Robeco</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Target_Logo_%282%29.svg" alt="Target Australia" loading="eager" decoding="async" onerror="this.hidden=true"><span>Target Australia</span></div>
-                        <div class="client-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/BIG_W_logo.png" alt="BIG W" loading="eager" decoding="async" onerror="this.hidden=true"><span>BIG W</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Australia_Post_logo.svg" alt="Australia Post" loading="eager" decoding="async" onerror="this.hidden=true"><span>Australia Post</span></div>
-                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/McDonald%27s_Golden_Arches.svg" alt="McDonald's" loading="eager" decoding="async" onerror="this.hidden=true"><span>McDonald's</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://woolworthsgroup.scene7.com/is/image/woolworthsgroupltd/Woolworths_Stacked_Tag_RGB_Positive_HR?dpr=off&fmt=webp" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Woolworths</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coles_logo.svg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Coles</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Myer_Logo.svg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Myer</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Westpac_logo.svg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Westpac</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://uploads-ssl.webflow.com/609f4b6cc2ab791701b5b895/60b48c3a2e9f3f18b2e5f7ff_ampol_logo.png" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Ampol</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://cdn.pixabay.com/photo/2016/08/15/18/19/toyota-1596082_1280.png" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Toyota</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hewlett_Packard_Enterprise_logo_2025_expanded.svg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Hewlett Packard Enterprise</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fujitsu-Logo.svg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Fujitsu</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-7.png" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Just Jeans</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://cdn.brandfetch.io/idoFp8g6AY/w/821/h/821/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1768886141302" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Smiggle</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://www.canelandcentral.com.au/app/uploads/2022/03/Dotti-3.jpg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Dotti</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-8.png" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Jay Jays</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://www.macquariecentre.com.au/getmedia/a85b31d3-4812-460f-af50-027b39f87e32/Peter-Alexander-Logo.png?ext=.png&height=568&width=568" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Peter Alexander</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/images.ctfassets.net/zzgnkgna3r3g/zn8EVu3MysWwqI6CUIAqA/228c32ab7c520ac6fee27a90ab8baed4/portmans-logo" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Portmans</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/cam.scentregroup.io/m/2975411c643a73c9" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Jacqui E</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lululemon_Athletica_logo.svg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>lululemon</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/H%26M-Logo.svg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>H&amp;M</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Robeco_logo.svg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Robeco</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Target_Logo_%282%29.svg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Target Australia</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/BIG_W_logo.png" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>BIG W</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Australia_Post_logo.svg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>Australia Post</span></div>
-                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/McDonald%27s_Golden_Arches.svg" alt="" loading="eager" decoding="async" onerror="this.hidden=true"><span>McDonald's</span></div>
+                        <div class="client-logo-item"><img src="https://woolworthsgroup.scene7.com/is/image/woolworthsgroupltd/Woolworths_Stacked_Tag_RGB_Positive_HR?dpr=off&fmt=webp" alt="Woolworths" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Woolworths</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coles_logo.svg" alt="Coles" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Coles</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Myer_Logo.svg" alt="Myer" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Myer</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Westpac_logo.svg" alt="Westpac" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Westpac</span></div>
+                        <div class="client-logo-item"><img src="https://uploads-ssl.webflow.com/609f4b6cc2ab791701b5b895/60b48c3a2e9f3f18b2e5f7ff_ampol_logo.png" alt="Ampol" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Ampol</span></div>
+                        <div class="client-logo-item"><img src="https://cdn.pixabay.com/photo/2016/08/15/18/19/toyota-1596082_1280.png" alt="Toyota" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Toyota</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hewlett_Packard_Enterprise_logo_2025_expanded.svg" alt="Hewlett Packard Enterprise" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Hewlett Packard Enterprise</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fujitsu-Logo.svg" alt="Fujitsu" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Fujitsu</span></div>
+                        <div class="client-logo-item"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-7.png" alt="Just Jeans" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Just Jeans</span></div>
+                        <div class="client-logo-item"><img src="https://cdn.brandfetch.io/idoFp8g6AY/w/821/h/821/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1768886141302" alt="Smiggle" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Smiggle</span></div>
+                        <div class="client-logo-item"><img src="https://www.canelandcentral.com.au/app/uploads/2022/03/Dotti-3.jpg" alt="Dotti" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Dotti</span></div>
+                        <div class="client-logo-item"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-8.png" alt="Jay Jays" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Jay Jays</span></div>
+                        <div class="client-logo-item"><img src="https://www.macquariecentre.com.au/getmedia/a85b31d3-4812-460f-af50-027b39f87e32/Peter-Alexander-Logo.png?ext=.png&height=568&width=568" alt="Peter Alexander" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Peter Alexander</span></div>
+                        <div class="client-logo-item"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/images.ctfassets.net/zzgnkgna3r3g/zn8EVu3MysWwqI6CUIAqA/228c32ab7c520ac6fee27a90ab8baed4/portmans-logo" alt="Portmans" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Portmans</span></div>
+                        <div class="client-logo-item"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/cam.scentregroup.io/m/2975411c643a73c9" alt="Jacqui E" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Jacqui E</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lululemon_Athletica_logo.svg" alt="lululemon" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>lululemon</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/H%26M-Logo.svg" alt="H&amp;M" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>H&amp;M</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Robeco_logo.svg" alt="Robeco" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Robeco</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Target_Logo_%282%29.svg" alt="Target Australia" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Target Australia</span></div>
+                        <div class="client-logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/BIG_W_logo.png" alt="BIG W" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>BIG W</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Australia_Post_logo.svg" alt="Australia Post" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Australia Post</span></div>
+                        <div class="client-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/McDonald%27s_Golden_Arches.svg" alt="McDonald's" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>McDonald's</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://woolworthsgroup.scene7.com/is/image/woolworthsgroupltd/Woolworths_Stacked_Tag_RGB_Positive_HR?dpr=off&fmt=webp" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Woolworths</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coles_logo.svg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Coles</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Myer_Logo.svg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Myer</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Westpac_logo.svg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Westpac</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://uploads-ssl.webflow.com/609f4b6cc2ab791701b5b895/60b48c3a2e9f3f18b2e5f7ff_ampol_logo.png" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Ampol</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://cdn.pixabay.com/photo/2016/08/15/18/19/toyota-1596082_1280.png" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Toyota</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hewlett_Packard_Enterprise_logo_2025_expanded.svg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Hewlett Packard Enterprise</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fujitsu-Logo.svg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Fujitsu</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-7.png" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Just Jeans</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://cdn.brandfetch.io/idoFp8g6AY/w/821/h/821/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1768886141302" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Smiggle</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://www.canelandcentral.com.au/app/uploads/2022/03/Dotti-3.jpg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Dotti</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://explorecareers.com.au/wp-content/uploads/2022/09/Square-Logo-8.png" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Jay Jays</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://www.macquariecentre.com.au/getmedia/a85b31d3-4812-460f-af50-027b39f87e32/Peter-Alexander-Logo.png?ext=.png&height=568&width=568" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Peter Alexander</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/images.ctfassets.net/zzgnkgna3r3g/zn8EVu3MysWwqI6CUIAqA/228c32ab7c520ac6fee27a90ab8baed4/portmans-logo" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Portmans</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://images.scentregroup.io/image/fetch/q_auto%2Cw_1200%2Cf_auto%2Cdpr_auto/https%3A/cam.scentregroup.io/m/2975411c643a73c9" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Jacqui E</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lululemon_Athletica_logo.svg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>lululemon</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/H%26M-Logo.svg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>H&amp;M</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Robeco_logo.svg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Robeco</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Target_Logo_%282%29.svg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Target Australia</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/BIG_W_logo.png" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>BIG W</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Australia_Post_logo.svg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>Australia Post</span></div>
+                        <div class="client-logo-item" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/McDonald%27s_Golden_Arches.svg" alt="" width="148" height="39" loading="lazy" fetchpriority="low" decoding="async"><span>McDonald's</span></div>
                     </div>
                 </div>
                 <p class="client-logo-note">Selected client and enterprise environments supported. Brand marks belong to their respective owners; no endorsement is implied.</p>
@@ -719,29 +726,29 @@
                 </div>
                 <div class="job-company">Fujitsu Australia · Lidcombe, NSW</div>
                 <ul class="job-list">
-                    <li>Level 2 onsite desktop and infrastructure support for <strong>Woolworths, Coles, Myer, Westpac, Ampol, and Toyota</strong> across multi-site environments.</li>
-                    <li>Led national infrastructure refresh programs — completing <strong>20+ device deployments per week</strong>.</li>
-                    <li>Installed, configured and decommissioned EFTPOS/POS terminals, servers, switches, routers, and WAPs.</li>
+                    <li>Level 2 onsite desktop and endpoint support across retail and enterprise customer environments, including <strong>Woolworths, Coles, Myer, Westpac, Ampol and Toyota</strong>.</li>
+                    <li>Completed <strong>20+ device deployments per week</strong> as part of scheduled national infrastructure-refresh activity.</li>
+                    <li>Installed, configured and decommissioned endpoint and approved EFTPOS/POS equipment; supported onsite connectivity and infrastructure tasks, escalating specialist configuration where required.</li>
                     <li>Conducted Root Cause Analysis (RCA) on recurring hardware and connectivity failures.</li>
                     <li>Coordinated vendors and third-party engineers during critical escalations.</li>
                 </ul>
             </div>
             <div class="job reveal delay-100">
                 <div class="job-header">
-                    <span class="job-title">Onsite IT Support Technician</span>
+                    <span class="job-title">Onsite Technician</span>
                     <span class="job-date">10 Oct 2022 – 30 Nov 2023</span>
                 </div>
                 <div class="job-company">Black Box Technologies Australia · Client deployment: Hewlett Packard Enterprise (HPE) · Sydney, NSW</div>
                 <ul class="job-list">
                     <li>Delivered onsite Level 1/2 support to HPE corporate users, VIP stakeholders and senior executives, resolving desktop, laptop, printer, software and Microsoft 365 issues and escalating complex incidents to specialist teams.</li>
                     <li>Managed incidents through ServiceNow, email and onsite support, coordinating with APAC teams and HPE engineering groups while maintaining clear troubleshooting notes, technical documentation and handovers.</li>
-                    <li>Supported Active Directory and Group Policy administration in a <strong>500+ user environment</strong>, alongside workstation configuration, software deployment and iOS/Android mobile-device management.</li>
-                    <li>Troubleshot LAN, Wi-Fi, VPN, VoIP and meeting-room systems, including conference-room equipment, cabling, audio and connectivity issues.</li>
+                    <li>Supported Active Directory and Group Policy operations in an onsite environment serving approximately <strong>50–60 users</strong>, alongside workstation configuration, software deployment and iOS/Android mobile-device management.</li>
+                    <li>Troubleshot LAN, Wi-Fi, VPN, VoIP and meeting-room systems across <strong>6–7 meeting rooms</strong>, including conference-room equipment, cabling, audio and connectivity issues.</li>
                     <li>Contributed to data-centre and Site Infrastructure Operations activities, including server and firewall patching, rack and stack, equipment relocation, copper/fibre patching, SFPs and MDF/IDF checks under approved change procedures.</li>
                     <li class="achievement"><strong>Key contribution:</strong> Supported HPE site consolidation, data-centre relocation and infrastructure migration activities, working with engineering teams and vendors to help maintain service continuity with minimal disruption.</li>
                 </ul>
                 <div class="photo-strip">
-                    <img loading="lazy" decoding="async" src="assets/images/hpe-office.jpg" alt="HPE Sydney client-site environment where onsite support was provided">
+                    <img loading="lazy" fetchpriority="low" decoding="async" src="assets/images/hpe-office.jpg" alt="HPE Sydney client-site environment where onsite support was provided" width="3800" height="2268">
                     <div class="photo-strip-overlay"></div>
                     <div class="photo-strip-label"><span>// client_deployment</span> · HPE · Sydney, NSW</div>
                 </div>
@@ -768,13 +775,10 @@
     <div class="container">
         <div class="section-label reveal">// Skills</div>
         <h2 class="reveal delay-100">Technical Stack</h2>
-        <div class="skill-groups">
-            <div class="skill-group reveal"><div class="skill-group-label">microsoft_stack</div><div class="tags"><span class="tag">Windows 10/11</span><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Azure AD / Entra ID</span><span class="tag">Microsoft 365</span><span class="tag">Exchange Online</span><span class="tag">SharePoint</span><span class="tag">Teams</span><span class="tag">Group Policy</span></div></div>
-            <div class="skill-group reveal delay-100"><div class="skill-group-label">endpoint_management</div><div class="tags"><span class="tag">Microsoft Intune</span><span class="tag">Autopilot</span><span class="tag">SCCM</span><span class="tag">SOE Imaging</span><span class="tag">MDM (iOS/Android)</span><span class="tag">JAMF</span><span class="tag">Patch Management</span></div></div>
-            <div class="skill-group reveal delay-200"><div class="skill-group-label">infrastructure_&_networking</div><div class="tags"><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">TCP/IP</span><span class="tag">VPN</span><span class="tag">VLAN</span><span class="tag">Wi-Fi Troubleshooting</span><span class="tag">RDP</span><span class="tag">Switches / Routers / WAPs</span></div></div>
-            <div class="skill-group reveal delay-300"><div class="skill-group-label">virtualisation_&_cloud</div><div class="tags"><span class="tag">VMware</span><span class="tag">Hyper-V</span><span class="tag">Azure Fundamentals</span><span class="tag">Linux / CentOS</span></div></div>
-            <div class="skill-group reveal delay-100"><div class="skill-group-label">itsm_&_service_delivery</div><div class="tags"><span class="tag">ServiceNow</span><span class="tag">Freshdesk</span><span class="tag">ITIL</span><span class="tag">Incident Management</span><span class="tag">Change Management</span><span class="tag">Knowledgebase Authoring</span></div></div>
-            <div class="skill-group reveal delay-200"><div class="skill-group-label">av_&_collaboration</div><div class="tags"><span class="tag">Microsoft Teams Rooms</span><span class="tag">Zoom</span><span class="tag">WebEx</span><span class="tag">Polycom</span></div></div>
+        <div class="skill-groups skill-groups-tiered">
+            <div class="skill-group reveal"><div class="skill-group-label">production_support_and_operations</div><p class="skill-tier-note">Tools and services used in service-desk, onsite or endpoint-support workflows.</p><div class="tags"><span class="tag">Windows 10/11</span><span class="tag">Active Directory</span><span class="tag">Group Policy</span><span class="tag">Microsoft 365</span><span class="tag">Exchange Online</span><span class="tag">Teams</span><span class="tag">Intune</span><span class="tag">Autopilot</span><span class="tag">SCCM</span><span class="tag">JAMF</span><span class="tag">iOS/Android MDM</span><span class="tag">ServiceNow</span><span class="tag">Freshdesk</span><span class="tag">Incident &amp; Change Management</span><span class="tag">EFTPOS / POS</span><span class="tag">Teams Rooms / Zoom / Webex</span></div></div>
+            <div class="skill-group reveal delay-100"><div class="skill-group-label">infrastructure_support_and_assisted_delivery</div><p class="skill-tier-note">Operational troubleshooting and hands-on assistance; specialist network changes were coordinated with engineering teams where required.</p><div class="tags"><span class="tag">TCP/IP</span><span class="tag">DNS / DHCP</span><span class="tag">VPN</span><span class="tag">LAN / Wi-Fi</span><span class="tag">VLAN troubleshooting</span><span class="tag">Switches / Routers / WAPs</span><span class="tag">SD-WAN migration support</span><span class="tag">Juniper / Aruba exposure</span><span class="tag">Rack &amp; Stack</span><span class="tag">Copper / Fibre patching</span><span class="tag">SFP / MDF / IDF checks</span><span class="tag">UPS and hardware lifecycle support</span></div></div>
+            <div class="skill-group reveal delay-200"><div class="skill-group-label">platform_exposure_and_foundational_knowledge</div><p class="skill-tier-note">Exposure through support tasks, coursework or foundational training; not presented as independent systems-engineering ownership.</p><div class="tags"><span class="tag">Windows Server</span><span class="tag">VMware</span><span class="tag">Hyper-V</span><span class="tag">Azure Fundamentals</span><span class="tag">Linux / CentOS</span><span class="tag">SharePoint</span><span class="tag">RDP</span><span class="tag">VoIP</span><span class="tag">ITIL practices</span></div></div>
         </div>
     </div>
 </section>
@@ -796,28 +800,20 @@
     <div class="container">
         <div class="section-label reveal">// Certifications</div>
         <h2 class="reveal delay-100">Certs &amp; Memberships</h2>
-        <p class="cert-group-lbl">professional_memberships</p>
+        <p class="cert-group-lbl">professional_membership_and_assessment</p>
         <div class="certs reveal">
-            <div class="cert"><span class="cert-ico">🏅</span><div><div class="cert-name">Member — Australian Computer Society (ACS)</div><div class="cert-meta">ICT Professional Body · Australia</div></div></div>
-            <div class="cert"><span class="cert-ico">✅</span><div><div class="cert-name">ACS Skills Assessment — Positive Outcome</div><div class="cert-meta">Computer Network and Systems Engineer · ANZSCO 263111</div></div></div>
-            <div class="cert"><span class="cert-ico">✅</span><div><div class="cert-name">ACS Skills Assessment — Positive Outcome</div><div class="cert-meta">ICT Security Specialist · ANZSCO 262112</div></div></div>
+            <div class="cert"><span class="cert-ico">🏅</span><div><div class="cert-name">Member — Australian Computer Society (ACS)</div><div class="cert-meta">Professional membership · Australia</div></div></div>
+            <div class="cert"><span class="cert-ico">📄</span><div><div class="cert-name">ACS Skills Assessment — Computer Network and Systems Engineer</div><div class="cert-meta">ANZSCO 263111 · Positive skills-assessment outcome · Not a vendor certification</div></div></div>
+            <div class="cert"><span class="cert-ico">📄</span><div><div class="cert-name">ACS Skills Assessment — Positive Outcome</div><div class="cert-meta">ICT Security Specialist · ANZSCO 262112</div></div></div>
         </div>
-        <p class="cert-group-lbl">microsoft</p>
-        <div class="certs reveal delay-100">
-            <div class="cert"><span class="cert-ico">☁️</span><div><div class="cert-name">Microsoft Azure Fundamentals (AZ-900)</div><div class="cert-meta">Microsoft · Issued Feb 2026</div><div class="cert-id">ID: T18LMQYHIGSR</div></div></div>
-            <div class="cert" style="border-color:rgba(251,191,36,0.2);"><span class="cert-ico">🔄</span><div><div class="cert-name">Microsoft MD-102: Endpoint Administrator</div><div class="badge-inprogress">in_progress</div></div></div>
-        </div>
-        <p class="cert-group-lbl">it_service</p>
+        <p class="cert-group-lbl">earned_vendor_certification</p>
+        <div class="certs reveal delay-100"><div class="cert"><span class="cert-ico">☁️</span><div><div class="cert-name">Microsoft Azure Fundamentals (AZ-900)</div><div class="cert-meta">Microsoft · Issued February 2026</div></div></div></div>
+        <p class="cert-group-lbl">exam_preparation</p>
+        <div class="certs reveal delay-100"><div class="cert"><span class="cert-ico">🔄</span><div><div class="cert-name">Microsoft MD-102: Endpoint Administrator</div><div class="badge-inprogress">preparing — not yet certified</div></div></div></div>
+        <p class="cert-group-lbl">courses_and_professional_learning</p>
         <div class="certs reveal delay-200">
-            <div class="cert"><span class="cert-ico">🎧</span><div><div class="cert-name">IT Service Desk: Customer Service Fundamentals</div><div class="cert-meta">NASBA · Issued Jul 2024</div></div></div>
-        </div>
-        <p class="cert-group-lbl">linux_series (linkedin_learning · 2020)</p>
-        <div class="cert reveal delay-300">
-            <span class="cert-ico">🐧</span>
-            <div style="flex:1;">
-                <div class="cert-name" style="margin-bottom:10px;">Linux Administration — Full Series</div>
-                <div class="linux-tags"><span class="tag">Learning Linux CLI</span><span class="tag">Overview & Installation</span><span class="tag">Files & Permissions</span><span class="tag">User & Group Management</span><span class="tag">Storage Systems</span><span class="tag">Network Configuration</span><span class="tag">Package Management (CentOS)</span><span class="tag">Shells & Processes</span><span class="tag">Desktops & Remote Access</span><span class="tag">File Sharing Services</span><span class="tag">Kernels & Logging</span><span class="tag">Learning CentOS</span><span class="tag">LPIC-1 & Linux+ Prep</span><span class="tag">RHCSA (EX200) Prep</span></div>
-            </div>
+            <div class="cert"><span class="cert-ico">🎧</span><div><div class="cert-name">IT Service Desk: Customer Service Fundamentals</div><div class="cert-meta">NASBA · Course completed July 2024</div></div></div>
+            <div class="cert"><span class="cert-ico">🐧</span><div><div class="cert-name">Linux Administration — LinkedIn Learning series</div><div class="cert-meta">Course series · 2020 · Linux CLI, permissions, users and groups, storage, networking and CentOS fundamentals</div></div></div>
         </div>
     </div>
 </section>
@@ -830,7 +826,7 @@
         <h2 class="reveal delay-100">In the Field</h2>
         <div class="featured-grid">
             <div class="featured-card reveal delay-100">
-                <img loading="lazy" decoding="async" src="assets/images/profile-pic.png" alt="Bibek Chaudhary">
+                <img loading="lazy" fetchpriority="low" decoding="async" src="assets/images/profile-pic.png" alt="Bibek Chaudhary" width="1024" height="1024">
                 <div class="featured-card-overlay"></div>
                 <div class="featured-card-body">
                     <div class="featured-card-tag">// profile</div>
@@ -838,7 +834,7 @@
                 </div>
             </div>
             <div class="featured-card reveal delay-200">
-                <img loading="lazy" decoding="async" src="assets/images/2022_10_13_16_48_IMG_3972.JPG" alt="Server room work" style="object-position: center 20%;">
+                <img loading="lazy" fetchpriority="low" decoding="async" src="assets/images/2022_10_13_16_48_IMG_3972.JPG" alt="Server room work" width="3088" height="2316" style="object-position: center 20%;">
                 <div class="featured-card-overlay"></div>
                 <div class="featured-card-body">
                     <div class="featured-card-tag">// data_centre</div>
@@ -846,7 +842,7 @@
                 </div>
             </div>
             <div class="featured-card reveal delay-300">
-                <img loading="lazy" decoding="async" src="assets/images/2022_10_28_17_31_IMG_3989.JPG" alt="HPE Aruba presentation">
+                <img loading="lazy" fetchpriority="low" decoding="async" src="assets/images/2022_10_28_17_31_IMG_3989.JPG" alt="HPE Aruba presentation" width="4032" height="3024">
                 <div class="featured-card-overlay"></div>
                 <div class="featured-card-body">
                     <div class="featured-card-tag">// presenting</div>
@@ -889,7 +885,7 @@
                 </div>
                 <div class="case-study-outcome">
                     <div class="case-study-outcome-label">// outcome</div>
-                    <div class="case-study-outcome-text">Supported the site consolidation and infrastructure transition with <strong>minimal downtime</strong>, contributing to coordinated migration activities and day-to-day service continuity.</div>
+                    <div class="case-study-outcome-text">Contributed to the site consolidation and infrastructure transition through coordinated cutover support, equipment relocation, cabling and engineer/vendor handovers. The work supported continuity for the onsite user environment.</div>
                 </div>
                 <div class="tags" style="margin-top:1.25rem;">
                     <span class="tag">SD-WAN</span><span class="tag">Juniper Networks</span><span class="tag">HPE Aruba</span><span class="tag">Network Migration</span><span class="tag">Data Centre</span><span class="tag">Cable Management</span><span class="tag">Infrastructure</span>
@@ -1018,7 +1014,7 @@
                 <a href="mailto:chaudharybibek@gmail.com" class="contact-link"><span class="contact-link-icon">@</span>chaudharybibek@gmail.com</a>
                 <a href="https://www.linkedin.com/in/bibekchaudhary/" target="_blank" rel="noopener noreferrer" class="contact-link"><span class="contact-link-icon">in</span>linkedin.com/in/bibekchaudhary</a>
                 <a href="https://github.com/bibekneplease" target="_blank" rel="noopener noreferrer" class="contact-link"><span class="contact-link-icon">gh</span>github.com/bibekneplease</a>
-                <a href="assets/Bibek_Chaudhary_Resume.pdf" download class="contact-link"><span class="contact-link-icon">↓</span>download resume (pdf)</a>
+                <a href="mailto:chaudharybibek@gmail.com?subject=CV%20request" class="contact-link"><span class="contact-link-icon">✉</span>Request CV by email</a>
             </div>
             <form action="https://formspree.io/f/xreryawg" method="POST" class="reveal-right">
                 <input type="text" name="name" placeholder="name" aria-label="Your name" autocomplete="name" required>
@@ -1029,6 +1025,8 @@
         </div>
     </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -1041,285 +1039,10 @@
         </div>
         <div style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-top:8px;">&copy; <span id="year"></span> · all rights reserved</div>
     </div>
-</main>
 </footer>
 
-<script>
-// Mobile menu: self-contained so it still works if scripts/main.js fails to load.
-// stopImmediatePropagation prevents main.js from toggling a second time.
-(function () {
-    var toggle = document.getElementById('mobile-toggle');
-    var menu = document.getElementById('mobile-menu');
-    if (!toggle || !menu) return;
-
-    function setOpen(open) {
-        menu.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    }
-
-    toggle.addEventListener('click', function (event) {
-        event.stopImmediatePropagation();
-        setOpen(!menu.classList.contains('open'));
-    });
-
-    menu.addEventListener('click', function (event) {
-        if (event.target.closest && event.target.closest('a')) setOpen(false);
-    });
-
-    document.addEventListener('click', function (event) {
-        if (menu.classList.contains('open') && !menu.contains(event.target) && !toggle.contains(event.target)) {
-            setOpen(false);
-        }
-    });
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') setOpen(false);
-    });
-})();
-</script>
-<script>
-// Navigation behaviour: hide on downward scroll, reveal on upward scroll.
-(function () {
-    const header = document.querySelector('header');
-    if (!header) return;
-    let lastY = window.scrollY;
-    let ticking = false;
-    const threshold = 8;
-    function updateNav() {
-        const currentY = window.scrollY;
-        const delta = currentY - lastY;
-        if (currentY <= 24) {
-            header.classList.remove('nav-hidden');
-        } else if (delta > threshold) {
-            header.classList.add('nav-hidden');
-        } else if (delta < -threshold) {
-            header.classList.remove('nav-hidden');
-        }
-        lastY = currentY;
-        ticking = false;
-    }
-    window.addEventListener('scroll', function () {
-        if (!ticking) {
-            window.requestAnimationFrame(updateNav);
-            ticking = true;
-        }
-    }, { passive: true });
-})();
-</script>
 <script src="scripts/main.js"></script>
 <script src="scripts/parallax-3d.js" defer></script>
-<script>
-    // Dynamic year
-    document.getElementById('year').textContent = new Date().getFullYear();
-
- 
-// ========================================
-// CORPORATE THEME MANAGEMENT
-// ========================================
-
-function applyTheme(theme) {
-    const isLight = theme === 'light';
-
-    document.body.classList.toggle('light', isLight);
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.setAttribute('content', isLight ? '#f4f6f8' : '#0a0a0d');
-
-    const btn = document.getElementById('theme-btn');
-
-    if (btn) {
-        btn.textContent = isLight ? '🌙 dark' : '☀️ light';
-
-        btn.setAttribute(
-            'aria-label',
-            isLight ? 'Switch to dark theme' : 'Switch to light theme'
-        );
-    }
-
-    try {
-        localStorage.setItem('theme', theme);
-    } catch (error) {
-        console.warn('Unable to save theme preference.');
-    }
-}
-
-function toggleTheme() {
-    const isCurrentlyLight = document.body.classList.contains('light');
-    applyTheme(isCurrentlyLight ? 'dark' : 'light');
-}
-
-// Restore saved theme; default to corporate light
-let savedTheme = 'light';
-
-try {
-    savedTheme = localStorage.getItem('theme') || 'light';
-} catch (error) {
-    savedTheme = 'light';
-}
-
-applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
-
-
-    // Scroll reveal
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => revealObserver.observe(el));
-
-    // Animated stat counters with quartic ease-out
-    function animateCounter(el, target, suffix='') {
-        const duration = 2000;
-        const startTime = performance.now();
-        const step = (now) => {
-            const progress = Math.min((now - startTime) / duration, 1);
-            const ease = 1 - Math.pow(1 - progress, 4);
-            el.textContent = Math.floor(ease * target).toLocaleString() + suffix;
-            if (progress < 1) requestAnimationFrame(step);
-            else el.textContent = target.toLocaleString() + suffix;
-        };
-        requestAnimationFrame(step);
-    }
-    const statsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const vals = entry.target.querySelectorAll('.stat-val');
-                if (vals[0]) animateCounter(vals[0], 4, '+');
-                if (vals[1]) animateCounter(vals[1], 2000, '+');
-                if (vals[2]) animateCounter(vals[2], 500, '+');
-                if (vals[3]) animateCounter(vals[3], 98, '%');
-                statsObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.2 });
-    const statsEl = document.querySelector('.hero-stats');
-    if (statsEl) statsObserver.observe(statsEl);
-</script>
-
-<script>
-// ── HERO CANVAS: Network nodes + IT icons ──────────────────────────────────
-(function() {
-    const canvas = document.getElementById('hero-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let W, H, nodes, animId;
-
-    const IT_SYMBOLS = ['{ }', '/>', '01', '[]', '#!', 'IP', 'OS', 'TCP', 'API', 'DNS', 'SSD', 'RAM', 'LAN', '404', 'SSH', 'VPN'];
-    const INDIGO = 'rgba(13,148,136,';
-    const BRIGHT = 'rgba(45,212,191,';
-
-    function resize() {
-        W = canvas.width = canvas.offsetWidth;
-        H = canvas.height = canvas.offsetHeight;
-        initNodes();
-    }
-
-    function initNodes() {
-        const count = Math.floor((W * H) / 14000);
-        nodes = Array.from({ length: count }, () => ({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: (Math.random() - 0.5) * 0.35,
-            r: Math.random() * 2 + 1,
-            label: Math.random() > 0.65 ? IT_SYMBOLS[Math.floor(Math.random() * IT_SYMBOLS.length)] : null,
-            pulse: Math.random() * Math.PI * 2,
-            pulseSpeed: 0.01 + Math.random() * 0.015,
-            alpha: 0.3 + Math.random() * 0.5,
-        }));
-    }
-
-    function draw() {
-        ctx.clearRect(0, 0, W, H);
-
-        // Draw connections
-        for (let i = 0; i < nodes.length; i++) {
-            for (let j = i + 1; j < nodes.length; j++) {
-                const dx = nodes[i].x - nodes[j].x;
-                const dy = nodes[i].y - nodes[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 160) {
-                    const alpha = (1 - dist / 160) * 0.18;
-                    ctx.beginPath();
-                    ctx.strokeStyle = INDIGO + alpha + ')';
-                    ctx.lineWidth = 0.8;
-                    ctx.moveTo(nodes[i].x, nodes[i].y);
-                    ctx.lineTo(nodes[j].x, nodes[j].y);
-                    ctx.stroke();
-                }
-            }
-        }
-
-        // Draw nodes
-        nodes.forEach(n => {
-            n.pulse += n.pulseSpeed;
-            const pulsed = n.r + Math.sin(n.pulse) * 0.6;
-            const alpha = n.alpha * (0.7 + Math.sin(n.pulse) * 0.3);
-
-            // Glow
-            const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, pulsed * 5);
-            grad.addColorStop(0, INDIGO + alpha * 0.6 + ')');
-            grad.addColorStop(1, INDIGO + '0)');
-            ctx.beginPath();
-            ctx.arc(n.x, n.y, pulsed * 5, 0, Math.PI * 2);
-            ctx.fillStyle = grad;
-            ctx.fill();
-
-            // Node dot
-            ctx.beginPath();
-            ctx.arc(n.x, n.y, pulsed, 0, Math.PI * 2);
-            ctx.fillStyle = BRIGHT + alpha + ')';
-            ctx.fill();
-
-            // IT label
-            if (n.label) {
-                ctx.font = '9px JetBrains Mono, monospace';
-                ctx.fillStyle = INDIGO + (alpha * 0.7) + ')';
-                ctx.fillText(n.label, n.x + pulsed + 3, n.y + 3);
-            }
-
-            // Move
-            n.x += n.vx;
-            n.y += n.vy;
-            if (n.x < 0 || n.x > W) n.vx *= -1;
-            if (n.y < 0 || n.y > H) n.vy *= -1;
-        });
-
-        animId = requestAnimationFrame(draw);
-    }
-
-    window.addEventListener('resize', () => {
-        cancelAnimationFrame(animId);
-        resize();
-        draw();
-    });
-
-    // Mouse interaction — nodes gravitate slightly toward cursor
-    let mouse = { x: W / 2, y: H / 2 };
-    document.getElementById('hero').addEventListener('mousemove', e => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-        nodes.forEach(n => {
-            const dx = mouse.x - n.x;
-            const dy = mouse.y - n.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 120) {
-                n.vx += dx * 0.0003;
-                n.vy += dy * 0.0003;
-                // Clamp speed
-                const speed = Math.sqrt(n.vx * n.vx + n.vy * n.vy);
-                if (speed > 1.5) { n.vx = (n.vx / speed) * 1.5; n.vy = (n.vy / speed) * 1.5; }
-            }
-        });
-    });
-
-    resize();
-    draw();
-})();
-</script>
-
 </body>
 </html>
 

@@ -423,9 +423,10 @@ footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 2
 }
 .client-logo-item img {
     display: block;
-    width: auto;
-    max-width: 148px;
+    width: 148px;
     height: 39px;
+    max-width: 148px;
+    max-height: 39px;
     object-fit: contain;
     opacity: .95;
     filter: none;
@@ -444,7 +445,7 @@ footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 2
 @media (max-width: 680px) {
     .client-logo-track { animation-duration: 38s; }
     .client-logo-item { flex-basis: 132px; }
-    .client-logo-item img { max-width: 118px; height: 34px; }
+    .client-logo-item img { width: 118px; height: 34px; max-width: 118px; max-height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .client-logo-ticker { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }

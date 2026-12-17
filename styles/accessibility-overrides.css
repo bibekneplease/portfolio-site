@@ -1,0 +1,96 @@
+/* Responsive navigation and keyboard-focus refinements.
+   Loaded after the legacy theme sheets so the mobile menu remains authoritative. */
+@media (max-width: 900px) {
+  .nav-inner > nav {
+    display: none !important;
+  }
+
+  #mobile-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  #mobile-menu:not(.open) {
+    display: none !important;
+  }
+
+  #mobile-menu.open {
+    display: flex !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+    padding: 0.75rem 1.25rem 1rem;
+    background: var(--bg2, #10101a);
+    border-bottom: 1px solid var(--border, rgba(255,255,255,.08));
+    box-shadow: 0 16px 32px rgba(0, 0, 0, .18);
+  }
+
+  #mobile-menu a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0.65rem 0.25rem;
+  }
+}
+
+@media (min-width: 901px) {
+  #mobile-toggle,
+  #mobile-menu {
+    display: none !important;
+  }
+}
+
+/* Visible keyboard focus without changing the resting visual design. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--teal-bright, #2dd4bf);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mobile-menu {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* Light-theme text contrast: use the deeper teal already present in the brand
+   palette for small text on pale surfaces, and darken the tertiary text token. */
+body.light {
+  --text-dim: #52676a;
+  --teal: #075e55;
+  --teal-bright: #075e55;
+}
+
+body.light header nav a:hover,
+body.light .parallax-active-link {
+  color: #075e55 !important;
+}
+
+body.light :focus-visible {
+  outline-color: #075e55;
+}
+
+
+/* Recruiter readability and skill-evidence tiers. */
+.skill-groups-tiered { grid-template-columns: 1fr !important; }
+.skill-groups-tiered .skill-group { padding: 1.35rem 1.5rem; }
+.skill-tier-note { color: var(--text-soft); font-size: 13px; line-height: 1.65; margin: -2px 0 12px; }
+body.light { --text-muted: #52525b; --text-soft: #374151; }
+body:not(.light) { --text-muted: #a1a1aa; --text-soft: #c4c4cc; }
+.hero-sub { max-width: 680px; }
+.hero-stats { max-width: 680px; }
+.stat { min-width: 120px; }
+@media (max-width: 600px) {
+  .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { border-bottom: 1px solid var(--border); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-last-child(-n+2) { border-bottom: 0; }
+  .job, .case-study, .skill-group, .cert { padding: 1.25rem; }
+}
