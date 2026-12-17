@@ -35,11 +35,12 @@
             }
         };
 
-        let savedTheme = "light";
+        let savedTheme = "dark";
         try {
-            savedTheme = localStorage.getItem("theme") || "light";
+            // New visitors start in dark mode; returning visitors keep their saved choice.
+            savedTheme = localStorage.getItem("theme") || "dark";
         } catch (error) {
-            // Use the existing light-theme default.
+            // Use the dark-theme default when storage is unavailable.
         }
         applyTheme(savedTheme === "dark" ? "dark" : "light");
 
