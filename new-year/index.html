@@ -62,6 +62,63 @@ footer{font-size:12px;color:#9eb9b5}footer a{background:none;border:0;color:#9eb
 }
 @media(max-width:360px){main{padding-inline:12px}.countdown-number{font-size:21px}.actions button{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Premium New Year visual refresh */
+:root{color-scheme:dark;--gold:#f4d79a;--gold-soft:#c9a96e;--ink:#07111f;--teal:#9ce8dc}
+body{
+ background:
+  radial-gradient(ellipse at 16% 12%,rgba(37,118,117,.34),transparent 34%),
+  radial-gradient(ellipse at 88% 24%,rgba(143,91,47,.22),transparent 30%),
+  radial-gradient(ellipse at 52% 88%,rgba(39,70,111,.38),transparent 42%),
+  linear-gradient(145deg,#050b18 0%,#0a1d2a 48%,#07131e 100%);
+ background-attachment:fixed;
+}
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(2px)}
+body:before{width:300px;height:300px;top:-150px;left:-110px;background:radial-gradient(circle,rgba(239,190,111,.12),transparent 68%)}
+body:after{width:360px;height:360px;right:-180px;bottom:-190px;background:radial-gradient(circle,rgba(85,205,190,.13),transparent 70%)}
+main{z-index:3}
+#intro,#greeting section{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(239,211,158,.2);
+ border-radius:30px;
+ background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+ box-shadow:0 24px 80px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+#intro:before,#greeting section:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 0%,rgba(244,215,154,.11),transparent 55%);
+}
+#intro{padding:clamp(24px,5vw,48px) 20px;min-height:90svh}
+#greeting section{margin:28px 0;padding:clamp(28px,5vw,52px) 20px}
+.eyebrow{color:#d9bd86;letter-spacing:.26em;font-size:10px;text-shadow:0 0 22px rgba(244,215,154,.25)}
+h1{background:linear-gradient(180deg,#fff0c9 4%,#e8c77f 52%,#b58a4c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 12px 40px rgba(226,177,99,.13);filter:drop-shadow(0 0 24px rgba(228,187,112,.16))}
+h2{color:#fff4df;text-shadow:0 4px 28px rgba(238,204,144,.13)}
+p{color:#d4e1e5}
+.nepali{color:#f3dba9;text-shadow:0 2px 20px rgba(244,215,154,.12)}
+.countdown-wrap{width:min(100%,440px);padding:15px 16px;border:1px solid rgba(230,201,144,.2);border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:0 14px 38px rgba(0,0,0,.18)}
+.countdown-label{color:#dfc18a;letter-spacing:.22em}
+.countdown-unit{border:1px solid rgba(244,215,154,.12);background:rgba(4,12,23,.32);border-radius:13px;padding:11px 4px}
+.countdown-number{color:#ffe7b5;text-shadow:0 0 20px rgba(244,215,154,.18)}
+.countdown-caption{color:#a9c0c6}
+.envelope{filter:drop-shadow(0 12px 25px rgba(0,0,0,.5)) drop-shadow(0 0 24px rgba(237,197,119,.2));animation:envelope-float 3.8s ease-in-out infinite}
+@keyframes envelope-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+button,a{background:linear-gradient(135deg,#f5dfad,#c89d5d);border:1px solid rgba(255,235,190,.75);box-shadow:0 8px 28px rgba(199,153,83,.2),inset 0 1px 0 rgba(255,255,255,.5);font-weight:650;letter-spacing:.02em;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+button:hover,a:hover{transform:translateY(-2px);box-shadow:0 13px 34px rgba(199,153,83,.3);filter:brightness(1.05)}
+.secondary{background:rgba(255,255,255,.055);border:1px solid rgba(244,215,154,.5);color:#f3dfb8;box-shadow:none}
+.photo{border:1px solid rgba(244,215,154,.75);border-radius:22px;box-shadow:0 22px 60px rgba(0,0,0,.42),0 0 0 7px rgba(244,215,154,.045)}
+.portrait{border:3px solid #e6c486;box-shadow:0 0 0 7px rgba(230,196,134,.09),0 12px 34px rgba(0,0,0,.35)}
+.signature{color:#f0d5a1;text-shadow:0 3px 24px rgba(244,215,154,.18)}
+footer{color:#9eb5bf}
+@media(max-width:600px){
+ #intro,#greeting section{border-radius:24px}
+ #intro{padding:22px 14px}
+ #greeting section{margin:16px 0;padding:28px 14px}
+ .countdown-wrap{padding:10px}
+ button,a{box-shadow:0 7px 22px rgba(199,153,83,.18)}
+}
+@media(prefers-reduced-motion:reduce){.envelope{animation:none}button,a{transition:none}}
+
 </style></head><body><canvas id="fireworks" aria-hidden="true"></canvas><main>
 <section id="intro"><div class="eyebrow">A little something for you</div><div class="envelope" id="env" aria-hidden="true">✉️</div><h2 id="recipient">नयाँ सुरुवातको एउटा सन्देश।</h2><p>With warmth, hope and a little magic.</p><div class="countdown-wrap" aria-label="Countdown to New Year in your local time zone"><div class="countdown-label" id="countdown-label">Counting down to 2027</div><div class="countdown" id="countdown" aria-live="off"><div class="countdown-unit"><span class="countdown-number" id="cd-days">00</span><span class="countdown-caption">Days</span></div><div class="countdown-unit"><span class="countdown-number" id="cd-hours">00</span><span class="countdown-caption">Hours</span></div><div class="countdown-unit"><span class="countdown-number" id="cd-minutes">00</span><span class="countdown-caption">Minutes</span></div><div class="countdown-unit"><span class="countdown-number" id="cd-seconds">00</span><span class="countdown-caption">Seconds</span></div></div><div class="timezone-note" id="timezone-note">Based on your device’s local time</div></div><button id="open">शुभकामना खोल्नुहोस् ✦</button></section>
 <div id="greeting"><section><div class="eyebrow">A new chapter · Endless possibilities</div><h1>2027</h1><h2>Happy New Year!</h2><p>Here's to beautiful beginnings.</p><p class="nepali" lang="ne">नयाँ वर्ष, नयाँ आशा।<br>नयाँ सुरुवात, अनन्त सम्भावना।</p><p class="translation">New year, new hope. New beginnings, endless possibilities.</p></section>
