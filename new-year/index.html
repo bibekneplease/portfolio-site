@@ -67,6 +67,13 @@
     .stanza-line:nth-child(3){animation-delay:.8s}
     .stanza-en{animation:stanzaWave 4s ease-in-out 1.2s infinite}
     @keyframes stanzaWave{0%,100%{transform:translateY(0);text-shadow:none}50%{transform:translateY(-5px);text-shadow:0 0 14px rgba(243,210,143,.6)}}
+
+    .response-card{background:rgba(13,17,32,.72);border:1px solid rgba(243,210,143,.28);box-shadow:0 18px 48px #0007}
+    .response-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(243,210,143,.28);border-radius:12px;padding:12px 14px;color:#f8f5ef;font:inherit;font-size:14px;outline:none}
+    .response-input:focus{border-color:#f3d28f;box-shadow:0 0 0 3px rgba(243,210,143,.12)}
+    .response-input::placeholder{color:rgba(255,255,255,.42)}
+    .response-submit{background:linear-gradient(135deg,#f3d28f,#d4af37);color:#161209;border-radius:999px;padding:12px 24px;font-weight:600;transition:transform .2s}
+    .response-submit:hover{transform:translateY(-1px)}
     .pill-btn{background:#ffffff0d;border:1px solid #f3d28f4d;color:var(--gold-light);backdrop-filter:blur(12px);transition:all .25s}
     .pill-btn:hover{background:#f3d28f24;border-color:#f3d28fa6;transform:translateY(-1px)}
     #toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:all .35s;z-index:60}
@@ -108,6 +115,36 @@
       </div></div>
       <article class="reveal-item delay-4 glass-card letter-corners w-full max-w-2xl rounded-[2rem] px-7 py-10 sm:px-12 sm:py-12 mb-12 sm:mb-14 text-center"><p class="text-[11px] uppercase tracking-[.28em] text-[#f3d28f]/75 mb-3">FROM THE HEART</p><h3 class="font-display text-3xl sm:text-4xl font-semibold text-[#f9e7b7] mb-7">May this year be kind to you.</h3><p class="font-nepali text-base sm:text-lg text-[#f3d28f]/95 mb-5 leading-loose">बितेका पलहरूले सम्झना दिऊन्, आउने पलहरूले आशा दिऊन्, र हरेक दिनले जीवनमा मुस्कान थपिदिओस्।</p><p class="text-sm sm:text-base text-white/80 font-light leading-relaxed mb-8">May 2027 bring you good health, happiness, fresh opportunities and beautiful moments with the people you love. Thank you for being part of our journey.</p><div class="flex items-center justify-center gap-3 mb-2 opacity-60"><span class="h-px w-14 bg-gradient-to-r from-transparent to-[#f3d28f]"></span><span class="text-[#f3d28f] text-xs">✦</span><span class="h-px w-14 bg-gradient-to-l from-transparent to-[#f3d28f]"></span></div></article>
       
+
+      <section class="reveal-item delay-5 response-card w-full max-w-2xl rounded-3xl px-6 py-8 sm:px-10 sm:py-9 mb-12 text-left">
+        <div class="text-center mb-6">
+          <p class="text-[10px] uppercase tracking-[.28em] text-[#f3d28f]/75 mb-2">A note from you</p>
+          <h3 class="font-display text-3xl sm:text-4xl text-[#f9e7b7]">Leave a New Year wish</h3>
+          <p class="mt-2 text-sm text-white/65">We'd love to hear from you. Your name is optional.</p>
+        </div>
+        <form action="https://formsubmit.co/Chaudharybibek@gmail.com" method="POST" class="space-y-4">
+          <input type="hidden" name="_subject" value="A New Year 2027 greeting response">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <div>
+            <label for="visitor-name" class="block text-xs text-[#f3d28f]/90 mb-2">Your name <span class="text-white/45">(optional)</span></label>
+            <input id="visitor-name" class="response-input" type="text" name="name" maxlength="80" autocomplete="name" placeholder="How should we address you?">
+          </div>
+          <div>
+            <label for="visitor-message" class="block text-xs text-[#f3d28f]/90 mb-2">Your message <span class="text-rose-200">*</span></label>
+            <textarea id="visitor-message" class="response-input" name="message" rows="4" maxlength="1000" required placeholder="Write your New Year wish here..."></textarea>
+          </div>
+          <label class="flex items-start gap-3 text-xs leading-relaxed text-white/65">
+            <input type="checkbox" name="consent" value="I agree to send my name and message by email" required class="mt-0.5 accent-[#d4af37]">
+            <span>I agree to send the details entered above to Bibek &amp; Radha by email. Please don't include private or sensitive information.</span>
+          </label>
+          <div class="text-center pt-1">
+            <button type="submit" class="response-submit">Send your wishes ✦</button>
+          </div>
+          <p class="text-[10px] leading-relaxed text-center text-white/40">Your response is processed by FormSubmit, a third-party form service, and forwarded to the email address configured for this greeting. No phone number or social-media details are requested.</p>
+        </form>
+      </section>
+
       <div class="reveal-item delay-6 flex flex-wrap items-center justify-center gap-3 mb-14"><button id="share-btn" type="button" class="pill-btn rounded-full px-6 py-2.5 text-sm font-medium flex items-center gap-2">Share greeting</button><button id="fireworks-btn" type="button" class="seal-btn rounded-full px-6 py-2.5 text-sm font-semibold">Fireworks 🎆</button><button id="replay-btn" type="button" class="pill-btn rounded-full px-6 py-2.5 text-sm font-medium">Replay</button></div>
       <div id="closing-wishes" class="reveal-item delay-6 w-full max-w-2xl mb-10 px-5 py-7 text-center rounded-2xl border border-[#f3d28f]/30 bg-[#f3d28f]/[.06] shadow-lg"><h3 class="font-nepali text-xl sm:text-2xl font-semibold text-[#f9e7b7] leading-relaxed">नव वर्ष २०२७ को हार्दिक मंगलमय शुभकामना!</h3><p class="mt-4 text-[10px] sm:text-xs uppercase tracking-[.24em] text-[#f3d28f]/85">WITH LOVE &amp; WARM WISHES</p><p class="mt-2 font-display italic text-2xl text-[#f9e7b7]">Bibek &amp; Radha</p></div>
       <footer class="reveal-item delay-6 border-t border-[#f3d28f]/15 pt-6 w-full max-w-xs text-center"><a href="https://www.chaudharybibek.com.np/" target="_blank" rel="noopener noreferrer" class="text-xs tracking-[.22em] uppercase text-[#f3d28f]/70 hover:text-[#f9e7b7]">chaudharybibek.com.np</a></footer>
