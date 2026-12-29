@@ -159,11 +159,15 @@
     const fireworksAudio=document.getElementById('fireworks-audio');
     const soundToggle=document.getElementById('sound-toggle'),soundIcon=document.getElementById('sound-icon'),soundLabel=document.getElementById('sound-label');
     function updateSoundUI(){soundIcon.textContent=soundEnabled?'🎆':'🔇';soundLabel.textContent=soundEnabled?'Fireworks On':'Sound Off';soundToggle.setAttribute('aria-label',soundEnabled?'Turn fireworks sound off':'Turn fireworks sound on');soundToggle.setAttribute('aria-pressed',String(soundEnabled))}
-    function stopFireworksSound(){fireworksAudio.pause();fireworksAudio.currentTime=0}
-    function startFireworksSound(restart=false){if(!soundEnabled)return;if(restart)stopFireworksSound();if(!fireworksAudio.paused)return;fireworksAudio.play().catch(()=>{soundEnabled=false;updateSoundUI();showToast('Fireworks audio unavailable. Tap sound to try again.')})}
+    const fireworksSoundDuration=6;
+    let fireworksSoundTimer=null;
+    function stopFireworksSound(){clearTimeout(fireworksSoundTimer);fireworksSoundTimer=null;fireworksAudio.pause();try{fireworksAudio.currentTime=0}catch{}}
+    function finishFireworksSound(){soundEnabled=false;stopFireworksSound();updateSoundUI()}
+    function startFireworksSound(restart=false){if(!soundEnabled)return;if(restart)stopFireworksSound();if(!fireworksAudio.paused)return;fireworksAudio.play().then(()=>{if(!soundEnabled)return;clearTimeout(fireworksSoundTimer);fireworksSoundTimer=setTimeout(finishFireworksSound,fireworksSoundDuration*1000)}).catch(()=>{soundEnabled=false;updateSoundUI();showToast('Fireworks audio unavailable. Tap sound to try again.')})}
+    fireworksAudio.addEventListener('timeupdate',()=>{if(soundEnabled&&fireworksAudio.currentTime>=fireworksSoundDuration)finishFireworksSound()});
     function enableFireworksSound(restart=false){soundEnabled=true;updateSoundUI();startFireworksSound(restart)}
     soundToggle.addEventListener('click',()=>{if(soundEnabled){soundEnabled=false;stopFireworksSound();updateSoundUI()}else enableFireworksSound(true)});
-    fireworksAudio.addEventListener('ended',()=>{soundEnabled=false;updateSoundUI()});
+    fireworksAudio.addEventListener('ended',finishFireworksSound);
     fireworksAudio.addEventListener('error',()=>{if(soundEnabled){soundEnabled=false;updateSoundUI();showToast('Fireworks audio could not be loaded.')}});
     const canvas=document.getElementById('fx-canvas'),ctx=canvas.getContext('2d');let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
     function resizeCanvas(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}resizeCanvas();addEventListener('resize',resizeCanvas);
