@@ -123,7 +123,9 @@
           <h3 class="font-display text-3xl sm:text-4xl text-[#f9e7b7]">Leave a New Year wish</h3>
           <p class="mt-2 text-sm text-white/65">We'd love to hear from you. Your name is optional.</p>
         </div>
-        <form action="https://formsubmit.co/Chaudharybibek@gmail.com" method="POST" class="space-y-4">
+        <form id="wish-form" action="https://formsubmit.co/Chaudharybibek@gmail.com" method="POST" class="space-y-4">
+          <input type="hidden" name="_url" value="https://www.chaudharybibek.com.np/new-year/">
+          <input type="hidden" name="_next" value="https://www.chaudharybibek.com.np/new-year/?wish=submitted">
           <input type="hidden" name="_subject" value="A New Year 2027 greeting response">
           <input type="hidden" name="_template" value="table">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
@@ -140,8 +142,9 @@
             <span>I agree to send the details entered above to Bibek &amp; Radha by email. Please don't include private or sensitive information.</span>
           </label>
           <div class="text-center pt-1">
-            <button type="submit" class="response-submit">Send your wishes ✦</button>
+            <button id="wish-submit" type="submit" class="response-submit">Send your wishes ✦</button>
           </div>
+          <p id="wish-status" role="status" aria-live="polite" class="text-center text-sm text-[#f3d28f]"></p>
           <p class="text-[10px] leading-relaxed text-center text-white/40">Your response is processed by FormSubmit, a third-party form service, and forwarded to the email address configured for this greeting. No phone number or social-media details are requested.</p>
         </form>
       </section>
@@ -154,6 +157,16 @@
   <div id="toast" class="glass-card rounded-full px-5 py-2.5 text-xs sm:text-sm text-[#f9e7b7] border border-[#f3d28f]/40 shadow-2xl">Link copied to clipboard! ✨</div>
   <script>
     const toastEl=document.getElementById('toast');let toastTimer=null;
+    const wishForm=document.getElementById('wish-form'),wishSubmit=document.getElementById('wish-submit'),wishStatus=document.getElementById('wish-status');
+    wishForm.addEventListener('submit',()=>{wishSubmit.disabled=true;wishSubmit.textContent='Sending your wishes…';wishStatus.textContent='Sending your message. Please wait for the confirmation page.'});
+    const wishUrl=new URL(location.href);
+    if(wishUrl.searchParams.get('wish')==='submitted'){
+      wishUrl.searchParams.delete('wish');history.replaceState(null,'',wishUrl.pathname+wishUrl.search+wishUrl.hash);
+      document.getElementById('stage-1').classList.replace('stage-visible','stage-hidden');
+      document.getElementById('stage-2').classList.replace('stage-hidden','stage-visible');
+      wishStatus.textContent='Thank you for sharing your New Year wish! Your submission was returned by the form service.';
+      wishStatus.scrollIntoView({block:'center'});
+    }
     function showToast(message){toastEl.textContent=message;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2800)}
     let soundEnabled=false;
     const fireworksAudio=document.getElementById('fireworks-audio');
