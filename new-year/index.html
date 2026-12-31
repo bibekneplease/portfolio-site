@@ -123,12 +123,9 @@
           <h3 class="font-display text-3xl sm:text-4xl text-[#f9e7b7]">Leave a New Year wish</h3>
           <p class="mt-2 text-sm text-white/65">We'd love to hear from you. Your name is optional.</p>
         </div>
-        <form id="wish-form" action="https://formsubmit.co/Chaudharybibek@gmail.com" method="POST" class="space-y-4">
-          <input type="hidden" name="_url" value="https://www.chaudharybibek.com.np/new-year/">
-          <input type="hidden" name="_next" value="https://www.chaudharybibek.com.np/new-year/?wish=submitted">
+        <form id="wish-form" action="https://formspree.io/f/xreryawg" method="POST" class="space-y-4">
           <input type="hidden" name="_subject" value="A New Year 2027 greeting response">
-          <input type="hidden" name="_template" value="table">
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div>
             <label for="visitor-name" class="block text-xs text-[#f3d28f]/90 mb-2">Your name <span class="text-white/45">(optional)</span></label>
             <input id="visitor-name" class="response-input" type="text" name="name" maxlength="80" autocomplete="name" placeholder="How should we address you?">
@@ -145,7 +142,7 @@
             <button id="wish-submit" type="submit" class="response-submit">Send your wishes ✦</button>
           </div>
           <p id="wish-status" role="status" aria-live="polite" class="text-center text-sm text-[#f3d28f]"></p>
-          <p class="text-[10px] leading-relaxed text-center text-white/40">Your response is processed by FormSubmit, a third-party form service, and forwarded to the email address configured for this greeting. No phone number or social-media details are requested.</p>
+          <p class="text-[10px] leading-relaxed text-center text-white/40">Your response is processed by Formspree, a third-party form service, and sent to the form owner. No phone number or social-media details are requested.</p>
         </form>
       </section>
 
@@ -158,15 +155,28 @@
   <script>
     const toastEl=document.getElementById('toast');let toastTimer=null;
     const wishForm=document.getElementById('wish-form'),wishSubmit=document.getElementById('wish-submit'),wishStatus=document.getElementById('wish-status');
-    wishForm.addEventListener('submit',()=>{wishSubmit.disabled=true;wishSubmit.textContent='Sending your wishes…';wishStatus.textContent='Sending your message. Please wait for the confirmation page.'});
-    const wishUrl=new URL(location.href);
-    if(wishUrl.searchParams.get('wish')==='submitted'){
-      wishUrl.searchParams.delete('wish');history.replaceState(null,'',wishUrl.pathname+wishUrl.search+wishUrl.hash);
-      document.getElementById('stage-1').classList.replace('stage-visible','stage-hidden');
-      document.getElementById('stage-2').classList.replace('stage-hidden','stage-visible');
-      wishStatus.textContent='Thank you for sharing your New Year wish! Your submission was returned by the form service.';
-      wishStatus.scrollIntoView({block:'center'});
-    }
+    wishForm.addEventListener('submit',async(event)=>{
+      event.preventDefault();
+      if(wishSubmit.disabled)return;
+      const data=new FormData(wishForm);
+      wishSubmit.disabled=true;
+      wishSubmit.textContent='Sending your wishes…';
+      wishStatus.textContent='Sending your message…';
+      try{
+        const response=await fetch(wishForm.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
+        const result=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error(result.errors?.map(e=>e.message).filter(Boolean).join(' ')||(response.status===429?'Too many submissions. Please wait a little and try again.':'We could not send your wish. Please try again.'));
+        wishForm.reset();
+        wishStatus.textContent='Thank you for your lovely wishes! ❤️ Your message has been sent.';
+        wishStatus.setAttribute('role','status');
+      }catch(error){
+        wishStatus.setAttribute('role','alert');
+        wishStatus.textContent=error instanceof TypeError?'Could not connect. Please check your connection and try again.':error.message;
+      }finally{
+        wishSubmit.disabled=false;
+        wishSubmit.textContent='Send your wishes ✦';
+      }
+    });
     function showToast(message){toastEl.textContent=message;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2800)}
     let soundEnabled=false;
     const fireworksAudio=document.getElementById('fireworks-audio');
